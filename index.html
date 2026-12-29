@@ -194,7 +194,7 @@ dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
 iframe{width:100%;height:76vh;border:0;background:#fff;border-radius:8px}
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140px);background:var(--gold);color:#1d1600;font-weight:700;padding:12px 18px;border-radius:12px;transition:transform .35s;z-index:20;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .toast.on{transform:translate(-50%,0)}
-@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}.trilho{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto;padding:8px}.trilho h4{display:none}.trilho button{flex:none;width:auto;padding:8px 10px}.trilho button .t{display:none}.trilho button .n{width:auto}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}.trilho{position:static;max-height:none;display:flex;flex-wrap:wrap;gap:4px;padding:8px}.trilho h4{display:block;flex-basis:100%;margin:8px 4px 2px;font-size:12px}.trilho button{flex:none;width:auto;padding:8px 10px}.trilho button.du{outline:1px solid rgba(168,196,255,.45)}.trilho button .t{display:none}.trilho button .n{width:auto}
   .placar{grid-template-columns:repeat(3,minmax(0,1fr))}.placar>div:nth-child(3){border-right:0}.placar>div:nth-child(-n+3){border-bottom:1px solid var(--line)}.cols3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:720px){.hero .conteudo{grid-template-columns:minmax(0,1fr)}.chapa{display:none}.cols,.caminho{grid-template-columns:minmax(0,1fr)}.caminho div{border-radius:0!important}.caminho div:first-child{border-radius:14px 14px 0 0!important}.caminho div:last-child{border-radius:0 0 14px 14px!important}.taf{grid-template-columns:repeat(2,minmax(0,1fr))}.placar{grid-template-columns:repeat(2,minmax(0,1fr))}.placar>div{border-right:0;border-bottom:1px solid var(--line)}.acs{opacity:1}}
 
@@ -657,12 +657,17 @@ function semana(){
   if (fechada(w.n)) info += ` · cumprida em ${dt(se.fim)}${se.inicio ? `, em ${Math.max(1, Math.ceil((se.fim - se.inicio) / DIA))} dia(s)` : ''}`;
   else if (editavel && se.inicio) info += ` · dia ${Math.floor((Date.now() - se.inicio) / DIA) + 1}, começou em ${dt(se.inicio)}`;
   const c = n => w.itens.filter(t => t.niv && t.niv.n === n).length;
-  const grupos = [['conteudo','Conteúdo do edital'],['revisao','Revisões duplas'],['final','Revisão geral'],['aprof','Aprofundamento']];
-  const trilho = grupos.map(([tp, nome]) => `<h4 class="c">${nome.toUpperCase()}</h4>` + SEMANAS.filter(x => x.tipo === tp).map(x => {
-    const cls = [fechada(x.n) ? 'ok' : '', x.n === at && !fechada(x.n) ? 'at' : '', x.n > at ? 'tr' : '', x.tipo !== 'conteudo' ? 'rv' : '', x.n === ver ? 'sel' : ''].join(' ');
+  let bloco = 0;
+  const trilho = SEMANAS.map((x, i) => {
+    const ant = SEMANAS[i - 1];
+    let h = '';
+    if (x.tipo === 'conteudo' && (!ant || ant.tipo !== 'conteudo')) h = `<h4 class="c">BLOCO ${++bloco}</h4>`;
+    else if (x.tipo === 'final' && ant.tipo !== 'final') h = '<h4 class="c">REVISÃO GERAL</h4>';
+    else if (x.tipo === 'aprof' && ant.tipo !== 'aprof') h = '<h4 class="c">APROFUNDAMENTO</h4>';
+    const cls = [fechada(x.n) ? 'ok' : '', x.n === at && !fechada(x.n) ? 'at' : '', x.n > at ? 'tr' : '', x.tipo !== 'conteudo' ? 'rv' : '', x.dupla ? 'du' : '', x.n === ver ? 'sel' : ''].join(' ');
     const rot = x.tipo === 'conteudo' ? MAT[x.c][0].split(':')[0].split('(')[0] : x.titulo;
-    return `<button class="${cls}" data-w="${x.n}"><span class="st"></span><span class="n">S${x.rot}</span><span class="t">${esc(rot)}</span></button>`;
-  }).join('')).join('');
+    return h + `<button class="${cls}" data-w="${x.n}"><span class="st"></span><span class="n">S${x.rot}</span><span class="t">${esc(rot)}</span></button>`;
+  }).join('');
   const top = topTemasErro(3);
   $('main').innerHTML = `<div class="layout"><aside class="trilho" aria-label="Semanas">${trilho}</aside><div>
     <div class="titulo"><div>
