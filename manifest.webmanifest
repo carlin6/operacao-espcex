@@ -1,0 +1,17 @@
+{
+  "name": "Operação EsPCEx · Nunes",
+  "short_name": "EsPCEx",
+  "description": "Planner de estudos para a EsPCEx",
+  "lang": "pt-BR",
+  "start_url": "./index.html#hoje",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0f0b",
+  "theme_color": "#0b0f0b",
+  "icons": [
+    {"src": "icone-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icone-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

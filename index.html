@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EsPCEx">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Operação EsPCEx · Nunes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=Saira+Stencil+One&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f0b;--s1:#121812;--s2:#182118;--s3:#1f2a1f;--line:#263326;--line2:#33433a;
+  --ink:#ecebe2;--mute:#97a393;--faint:#6d7a6a;
+  --gold:#e8b84a;--gold2:#f6d27a;--verde:#4f9a55;--red:#e0525f;
+  --n2:#e8b84a;--n3:#ec8a3c;--n4:#e0525f;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+#topo-bg{position:fixed;inset:0;z-index:-1;opacity:.07;pointer-events:none;width:100%;height:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.c{font-family:"Barlow Condensed",Inter,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+h2,h3,h4{font-family:"Barlow Condensed",Inter,sans-serif;font-weight:700;letter-spacing:.01em}
+
+/* ---------- hero ---------- */
+.hero{position:relative;height:clamp(360px,44vw,460px);overflow:hidden;border-bottom:1px solid var(--line)}
+.hero svg.paisagem{position:absolute;inset:0;width:100%;height:100%}
+.hero .conteudo{position:relative;height:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center}
+.eyebrow{font:600 14px/1.2 "Barlow Condensed",sans-serif;color:var(--gold2);letter-spacing:.12em;margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.eyebrow::before{content:"";width:28px;height:2px;background:var(--gold)}
+h1{margin:0;font:800 clamp(46px,7.5vw,94px)/.9 "Barlow Condensed",sans-serif;letter-spacing:-.01em;text-shadow:0 4px 30px rgba(0,0,0,.5)}
+h1 span{color:var(--gold)}
+.frase{margin:18px 0 0;max-width:560px;border-left:3px solid var(--gold);padding:4px 0 4px 14px}
+.frase p{margin:0;font-size:clamp(16px,1.9vw,19px);font-weight:500;line-height:1.4;text-shadow:0 2px 12px rgba(0,0,0,.7)}
+.frase small{display:block;color:var(--gold2);font-size:13px;margin-top:4px}
+.chapa{position:relative;width:250px;padding:30px 20px 18px;border-radius:22px 22px 26px 26px;color:#20231f;
+  background:linear-gradient(155deg,#e9e9e1 0%,#b9bab2 38%,#d9dad2 55%,#9b9c94 100%);box-shadow:0 18px 40px rgba(0,0,0,.55),inset 0 1px 0 #fff,inset 0 -2px 4px rgba(0,0,0,.25);transform:rotate(4deg)}
+.chapa::before{content:"";position:absolute;top:11px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:#0b0f0b;box-shadow:inset 0 2px 3px rgba(0,0,0,.8)}
+.chapa .corrente{position:absolute;top:-120px;left:50%;width:2px;height:130px;background:repeating-linear-gradient(#cfd0c8 0 5px,#77786f 5px 8px)}
+.chapa b{display:block;font:800 30px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.chapa div{font:600 13.5px/1.45 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.chapa .faixa{display:flex;height:5px;border-radius:3px;overflow:hidden;margin-top:10px}
+.chapa .faixa i{flex:1}
+
+/* ---------- placar ---------- */
+.placar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-bottom:1px solid var(--line);background:var(--s1)}
+.placar>div{padding:14px 18px;border-right:1px solid var(--line)}
+.placar>div:last-child{border-right:0}
+.placar b{display:block;font:700 30px/1.05 "Barlow Condensed",sans-serif}
+.placar span{font-size:12.5px;color:var(--mute)}
+.placar .posto{display:flex;align-items:center;gap:10px}
+.placar svg{width:30px;height:30px;flex:none}
+
+/* ---------- abas ---------- */
+nav.abas{position:sticky;top:0;z-index:6;background:rgba(11,15,11,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav.abas .wrap{display:flex;gap:2px;overflow-x:auto}
+nav.abas a{flex:none;padding:15px 14px 13px;color:var(--mute);text-decoration:none;font:600 16px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;border-bottom:3px solid transparent}
+nav.abas a:hover{color:var(--ink)}
+nav.abas a.on{color:var(--ink);border-color:var(--gold)}
+nav.abas a em{font-style:normal;background:var(--red);color:#fff;border-radius:99px;font-size:11px;padding:1px 6px;margin-left:5px;vertical-align:2px}
+
+main{padding:26px 0 70px}
+.titulo{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:18px}
+.titulo h2{margin:0;font-size:clamp(30px,4vw,44px);line-height:1}
+.titulo p{margin:6px 0 0;color:var(--mute);max-width:760px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{font:600 12.5px/1 Inter,sans-serif;padding:5px 10px;border-radius:99px;background:var(--s3);color:var(--mute)}
+.chip.g{background:#3a3014;color:var(--gold2)}.chip.v{background:#183520;color:#8fe0a1}.chip.r{background:#3a1a1e;color:#ff9aa3}.chip.a{background:#16264a;color:#a8c4ff}.chip.o{background:#3d2412;color:var(--n3)}
+button.chip{border:0;min-height:34px;padding:0 12px}
+
+/* ---------- semana ---------- */
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:24px;align-items:start}
+.trilho{position:sticky;top:64px;max-height:calc(100vh - 80px);overflow:auto;background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:10px}
+.trilho h4{margin:12px 8px 6px;font-size:14px;color:var(--gold2);letter-spacing:.08em}
+.trilho h4:first-child{margin-top:4px}
+.trilho button{display:flex;width:100%;align-items:center;gap:10px;border:0;background:transparent;border-radius:9px;padding:7px 8px;text-align:left;font-size:14px}
+.trilho button:hover{background:var(--s2)}
+.trilho button.sel{background:var(--s3)}
+.trilho button .n{font:700 15px/1 "Barlow Condensed",sans-serif;width:44px;flex:none;color:var(--mute)}
+.trilho button .t{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.trilho button .st{width:10px;height:10px;border-radius:50%;border:2px solid var(--line2);flex:none}
+.trilho button.ok .st{background:var(--verde);border-color:var(--verde)}
+.trilho button.at .st{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(232,184,74,.2)}
+.trilho button.tr{opacity:.5}
+.trilho button.rv .t{color:#a8c4ff}
+.prog{height:6px;background:var(--s3);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--verde),var(--gold));border-radius:9px;transition:width .4s}
+.resumo{display:flex;align-items:center;gap:14px;min-width:260px}
+.resumo b{font:700 34px/1 "Barlow Condensed",sans-serif}
+.resumo .prog{flex:1}
+.nota{border-radius:12px;padding:12px 16px;margin-bottom:16px;font-size:14.5px;border:1px solid}
+.nota.a{background:#121d33;border-color:#24396a}.nota.r{background:#2a1215;border-color:#5a232b}.nota.n{background:var(--s1);border-color:var(--line);color:var(--mute);border-style:dashed}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:16px}
+.card{background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden;position:relative}
+.card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cor)}
+.card h3{margin:0;display:flex;align-items:center;gap:10px;padding:13px 16px 11px;font-size:19px;border-bottom:1px solid var(--line)}
+.card h3 small{margin-left:auto;font:600 13px Inter,sans-serif;color:var(--mute)}
+.card h3 i{width:9px;height:9px;border-radius:50%;background:var(--cor)}
+.card ul{list-style:none;margin:0;padding:6px 8px 10px}
+.tk{display:flex;gap:11px;align-items:flex-start;padding:8px;border-radius:10px}
+.tk:hover{background:var(--s2)}
+.dot{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);background:transparent;display:grid;place-items:center;margin-top:1px;transition:transform .12s,background .15s,border-color .15s}
+.dot:hover{border-color:var(--gold)}
+.dot:active{transform:scale(.88)}
+.dot.on{background:var(--verde);border-color:var(--verde)}
+.dot.on::after{content:"";width:10px;height:5px;border:solid #0b1a0e;border-width:0 0 2.6px 2.6px;transform:rotate(-45deg) translate(1px,-1px)}
+.dot.nv{border-style:dashed}
+.dot.nv.on{border-style:solid}
+.dot:disabled{cursor:not-allowed;opacity:.4}
+.tx{flex:1;font-size:14.5px}
+.tx.f{color:var(--faint)}
+.tx.f .lbl{text-decoration:line-through;text-decoration-color:#4d5a4b}
+.lv{display:inline-block;font:700 12px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;padding:3px 7px;border-radius:5px;margin-left:6px;vertical-align:1px}
+.l0{background:#16264a;color:#a8c4ff}.l2{background:#3a3014;color:var(--n2)}.l3{background:#3d2412;color:var(--n3)}.l4{background:#3d151b;color:#ff8f99}
+.meta{display:block;font-size:12px;color:var(--mute);margin-top:2px}
+.meta.ok{color:#8fe0a1}
+.acs{display:flex;gap:4px;flex:none;opacity:.55;transition:opacity .15s}
+.tk:hover .acs,.tk:focus-within .acs{opacity:1}
+.mini{border:1px solid var(--line2);background:transparent;border-radius:7px;font-size:12px;padding:4px 7px;min-height:28px;color:var(--mute)}
+.mini:hover{color:var(--ink);border-color:var(--mute)}
+.mini.tem{color:var(--gold2);border-color:#6b5320}
+.btn{color:var(--ink);border:0;border-radius:10px;padding:11px 16px;min-height:44px;font-weight:700;background:var(--s3);text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.btn:hover{background:#28352a}
+.btn.pri{background:var(--gold);color:#1d1600}
+.btn.pri:hover{background:var(--gold2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+
+/* ---------- painéis ---------- */
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pn{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:18px}
+.pn h3{margin:0 0 12px;font-size:21px}
+.pn h3 small{font:500 13px Inter,sans-serif;color:var(--mute);margin-left:6px}
+.big{font:700 44px/1 "Barlow Condensed",sans-serif}
+.lbl2{font-size:13px;color:var(--mute)}
+form.f{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;align-items:end}
+form.f label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;color:var(--mute)}
+input,select,textarea{background:var(--bg);border:1px solid var(--line2);border-radius:9px;padding:10px 11px;font-size:16px;min-height:44px;color:var(--ink)}
+textarea{min-height:90px;resize:vertical;width:100%}
+.lista{list-style:none;margin:0;padding:0}
+.lista li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line);font-size:14px}
+.lista li:last-child{border-bottom:0}
+.lista li .x{flex:1;min-width:180px}
+.vazio{color:var(--faint);font-size:14px;padding:10px 0}
+.barras .r{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:13.5px}
+.barras .r span{width:110px;flex:none;color:var(--mute)}
+.barras .r i{height:10px;border-radius:5px;display:block;min-width:2px}
+.barras .r b{font-weight:600;font-size:13px}
+svg.graf{width:100%;height:auto;display:block}
+.heat{display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,14px);gap:3px;overflow-x:auto;padding-bottom:4px}
+.heat i{width:14px;height:14px;border-radius:3px;background:var(--s3)}
+.relogio{font:700 clamp(56px,9vw,96px)/1 "Barlow Condensed",sans-serif;letter-spacing:.02em;text-align:center;margin:10px 0}
+.relogio.on{color:var(--gold)}
+.taf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.taf div{background:var(--s1);border:1px solid var(--line);border-radius:12px;padding:14px}
+.taf b{display:block;font:700 34px/1 "Barlow Condensed",sans-serif;color:var(--gold)}
+.taf span{font-size:13px;color:var(--mute)}
+.mapa{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:16px}
+.mapa .t{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.mapa .t i{width:10px;height:10px;border-radius:3px;flex:none}
+.leg{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mute);margin-bottom:14px}
+.leg span{display:flex;align-items:center;gap:6px}
+.leg i{width:12px;height:12px;border-radius:3px}
+.linhaTempo{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:6px 0 8px}
+.linhaTempo div{display:grid;place-items:center;font:700 13px "Barlow Condensed",sans-serif;color:#0b0f0b;white-space:nowrap;overflow:hidden}
+.caminho{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
+.caminho div{padding:16px 18px;border:1px solid var(--line);background:var(--s1)}
+.caminho div:first-child{border-radius:14px 0 0 14px}.caminho div:last-child{border-radius:0 14px 14px 0}
+.caminho b{display:block;font:700 24px/1.1 "Barlow Condensed",sans-serif;color:var(--gold2)}
+.caminho p{margin:6px 0 0;font-size:14px;color:#cfd5c9}
+.armas{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.armas span{border:1px solid var(--line2);border-radius:99px;padding:6px 12px;font-size:13.5px}
+.selva{font-family:"Saira Stencil One",Impact,sans-serif;font-size:clamp(56px,11vw,140px);text-align:center;color:transparent;-webkit-text-stroke:1.5px #2b3a2b;margin:30px 0 0;line-height:1;letter-spacing:.04em}
+footer{color:var(--faint);font-size:13px;padding:10px 20px 40px;text-align:center}
+.divisor{display:flex;align-items:center;gap:16px;margin:34px 0 18px}
+.divisor::before,.divisor::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--line2),transparent)}
+.divisor svg{width:170px;height:34px;flex:none}
+dialog{border:1px solid var(--line2);border-radius:16px;background:var(--s1);color:var(--ink);padding:0;width:min(560px,94vw);max-height:92vh}
+dialog.largo{width:min(1000px,96vw)}
+dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(3px)}
+.dh{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}
+.dh b{flex:1;font:700 20px/1.2 "Barlow Condensed",sans-serif}
+.db{padding:16px}
+iframe{width:100%;height:76vh;border:0;background:#fff;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,140px);background:var(--gold);color:#1d1600;font-weight:700;padding:12px 18px;border-radius:12px;transition:transform .35s;z-index:20;max-width:92vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast.on{transform:translate(-50%,0)}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr)}.trilho{position:static;max-height:none;display:flex;gap:4px;overflow-x:auto;padding:8px}.trilho h4{display:none}.trilho button{flex:none;width:auto;padding:8px 10px}.trilho button .t{display:none}.trilho button .n{width:auto}
+  .placar{grid-template-columns:repeat(3,minmax(0,1fr))}.placar>div:nth-child(3){border-right:0}.placar>div:nth-child(-n+3){border-bottom:1px solid var(--line)}.cols3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.hero .conteudo{grid-template-columns:minmax(0,1fr)}.chapa{display:none}.cols,.caminho{grid-template-columns:minmax(0,1fr)}.caminho div{border-radius:0!important}.caminho div:first-child{border-radius:14px 14px 0 0!important}.caminho div:last-child{border-radius:0 0 14px 14px!important}.taf{grid-template-columns:repeat(2,minmax(0,1fr))}.placar{grid-template-columns:repeat(2,minmax(0,1fr))}.placar>div{border-right:0;border-bottom:1px solid var(--line)}.acs{opacity:1}}
+
+/* ---------- modo prova, fórmulas, conquistas, foco, celular ---------- */
+.prova-topo{position:sticky;top:52px;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;background:rgba(18,24,18,.96);backdrop-filter:blur(8px);border:1px solid var(--line2);border-radius:14px;padding:10px 14px;margin-bottom:16px}
+.prova-topo b{font-size:40px;line-height:1;display:block;color:var(--gold)}.prova-topo b.fim{color:var(--red)}.prova-topo span{font-size:13px;color:var(--mute)}
+.folha{margin-bottom:14px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 18px}.folha h3{grid-column:1/-1}
+.q{display:flex;align-items:center;gap:6px;padding:3px 0}.q span{width:26px;font:700 15px "Barlow Condensed",sans-serif;color:var(--mute)}
+.alt{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--line2);background:transparent;font:700 15px "Barlow Condensed",sans-serif;color:var(--mute);padding:0}
+.alt.on{background:var(--cor);border-color:var(--cor);color:#0b0f0b}
+.cartao{display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;text-align:center;width:100%;max-width:640px;min-height:250px;margin:0 auto;padding:28px;border-radius:20px;border:1px solid var(--line2);background:radial-gradient(circle at 50% 0%,#1f2a1f,var(--s1));box-shadow:inset 0 3px 0 var(--cor)}
+.cartao b{font:700 clamp(24px,4vw,34px)/1.15 "Barlow Condensed",sans-serif}
+.cartao em{font-style:normal;font:600 clamp(22px,4vw,30px)/1.3 Inter,sans-serif;color:var(--gold2);background:var(--bg);border-radius:12px;padding:12px 18px}
+.medalhas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.medalhas div{text-align:center;padding:12px 8px;border-radius:12px;background:var(--bg);border:1px solid var(--line);opacity:.55}
+.medalhas div.on{opacity:1;border-color:#6b5320}.medalhas svg{width:46px;height:46px}
+.medalhas b{display:block;font:700 15px/1.15 "Barlow Condensed",sans-serif;margin-top:4px}.medalhas span{font-size:11.5px;color:var(--mute)}
+.passos{margin:0;padding-left:20px;font-size:14.5px}.passos li{margin:6px 0}
+#foco{position:fixed;inset:0;z-index:30;background:radial-gradient(circle at 50% 30%,#162116,#070a07);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:max(24px,env(safe-area-inset-top)) 22px max(24px,env(safe-area-inset-bottom));text-align:center}
+#foco[hidden]{display:none}
+#foco .m{font:700 18px "Barlow Condensed",sans-serif;letter-spacing:.12em;text-transform:uppercase}
+#foco p{font-size:clamp(20px,3.4vw,30px);font-weight:600;max-width:760px;margin:0;line-height:1.3}
+#foco .rel{font:700 clamp(70px,16vw,150px)/1 "Barlow Condensed",sans-serif;color:var(--gold);letter-spacing:.02em}
+#foco .acoes{justify-content:center}
+nav.baixo{display:none}
+@media(max-width:720px){
+  nav.baixo{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:7;background:rgba(11,15,11,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  nav.baixo a,nav.baixo button{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:none;border:0;color:var(--mute);text-decoration:none;font:600 11px Inter,sans-serif;padding:4px 0;min-height:48px;justify-content:center}
+  nav.baixo a.on{color:var(--gold)}nav.baixo svg{width:22px;height:22px}
+  nav.baixo button.foco svg{width:30px;height:30px;color:var(--gold)}
+  main{padding-bottom:110px}footer{padding-bottom:110px}
+  .prova-topo{top:48px}.prova-topo b{font-size:32px}
+  .alt{width:42px;height:42px}
+  .hero{height:auto;min-height:0}.hero .conteudo{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:16px}
+  .eyebrow{font-size:11px;margin-bottom:6px}h1{font-size:40px}.frase{margin-top:10px}.frase p{font-size:14px}.frase small{font-size:11.5px}
+  .placar{grid-template-columns:repeat(3,minmax(0,1fr))}.placar>div{padding:9px 10px;border-right:1px solid var(--line)!important;border-bottom:1px solid var(--line)}.placar>div:nth-child(3n){border-right:0!important}
+  .placar b{font-size:21px}.placar span{font-size:10.5px;line-height:1.25;display:block}.placar .posto{gap:6px}.placar svg{width:20px;height:20px}
+  .titulo h2{font-size:28px}
+}
+@media(display-mode:standalone){.hero{padding-top:env(safe-area-inset-top)}nav.abas{padding-top:env(safe-area-inset-top)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg id="topo-bg" aria-hidden="true"></svg>
+
+<section class="hero">
+  <svg class="paisagem" id="paisagem" viewBox="0 0 1440 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap conteudo">
+    <div>
+      <p class="eyebrow">ESCOLA PREPARATÓRIA DE CADETES DO EXÉRCITO</p>
+      <h1>Operação<br><span>EsPCEx</span></h1>
+      <div class="frase"><p id="frase"></p><small id="fraseAutor"></small></div>
+    </div>
+    <div class="chapa" aria-label="Chapa de identificação">
+      <i class="corrente"></i>
+      <b>NUNES</b>
+      <div>CANDIDATO · EsPCEx</div>
+      <div id="chapaPosto">POSTO: RECRUTA</div>
+      <div id="chapaFase">FASE 1</div>
+      <div>BRASIL</div>
+      <span class="faixa"><i style="background:#009c3b"></i><i style="background:#ffdf00"></i><i style="background:#002776"></i></span>
+    </div>
+  </div>
+</section>
+<div class="placar" id="placar"></div>
+<nav class="abas" aria-label="Seções"><div class="wrap" id="abas"></div></nav>
+
+<main class="wrap" id="main"></main>
+
+<div class="wrap">
+  <div class="divisor"><svg viewBox="0 0 300 60" aria-hidden="true"><g fill="#3d4d3d" id="fuzil"></g></svg></div>
+  <p class="selva">SELVA</p>
+</div>
+<footer>Conteúdo e índices do último edital da EsPCEx, segundo resumos de preparatórios. Confira o anexo oficial quando o novo edital sair. Os postos são só uma medida de progresso do plano.</footer>
+<div class="toast" id="toast" role="status"></div>
+<div id="foco" hidden role="dialog" aria-label="Modo foco"><span class="m" id="focoMat"></span><p id="focoTxt"></p><div class="rel" id="focoRel">00:00:00</div>
+  <div class="acoes"><button class="btn pri" id="focoFeito">Concluí a tarefa</button><button class="btn" id="focoPausa">Pausar</button><button class="btn" id="focoProx">Outra tarefa</button><button class="btn" id="focoSair">Sair do foco</button></div></div>
+<nav class="baixo" aria-label="Atalhos" id="baixo"></nav>
+<dialog id="dlg"><div class="dh"><b id="dlgT"></b><button class="btn" id="dlgX">Fechar</button></div><div class="db" id="dlgB"></div></dialog>
+
+<script>
+{
+/* =============================== utilidades =============================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DIA = 864e5;
+const dkey = t => { const d = new Date(t); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+const hoje0 = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d.getTime(); };
+const dt = t => new Date(t).toLocaleDateString('pt-BR');
+const dth = t => new Date(t).toLocaleString('pt-BR', {day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit'});
+const dcurta = t => new Date(t).toLocaleDateString('pt-BR', {day:'2-digit', month:'short'}).replace('.', '');
+const hm = min => `${Math.floor(min / 60)}h${String(Math.round(min % 60)).padStart(2, '0')}`;
+function rnd(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+let tt; const toast = m => { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('on'), 2800); };
+
+/* =============================== cenário =============================== */
+function paisagem(){
+  const R = rnd(7), W = 1440, H = 470;
+  const copa = (base, amp, min, max, cor, op = 1) => {
+    let x = -20, y = base, d = `M-20 ${H} L-20 ${base}`;
+    while (x < W + 20) {
+      const bw = min + R() * (max - min), bh = amp * (.5 + R() * .8), ny = base + (R() - .5) * amp * .6;
+      d += ` Q${(x + bw * .15).toFixed(0)} ${(y - bh).toFixed(0)} ${(x + bw / 2).toFixed(0)} ${(Math.min(y, ny) - bh * .95).toFixed(0)} Q${(x + bw * .85).toFixed(0)} ${(ny - bh).toFixed(0)} ${(x + bw).toFixed(0)} ${ny.toFixed(0)}`;
+      x += bw; y = ny;
+    }
+    return `<path d="${d} L${W + 20} ${H}Z" fill="${cor}" opacity="${op}"/>`;
+  };
+  const folha = (cx, cy, len, ang, larg) => {
+    const a = ang * Math.PI / 180, ex = cx + Math.cos(a) * len, ey = cy + Math.sin(a) * len;
+    const nx = -Math.sin(a) * larg, ny = Math.cos(a) * larg, mx = (cx + ex) / 2, my = (cy + ey) / 2 + len * .12;
+    return `M${cx} ${cy} Q${(mx + nx).toFixed(1)} ${(my + ny).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)} Q${(mx - nx).toFixed(1)} ${(my - ny).toFixed(1)} ${cx} ${cy}Z`;
+  };
+  const palmeira = (x, y, s, flip) => { let d = ''; for (let i = 0; i < 9; i++) d += folha(x, y, s * (.75 + R() * .5), (flip ? 180 : 0) + (flip ? 1 : -1) * (-70 + i * 22 + (R() - .5) * 10), s * .13); return `<path d="${d}" fill="#050805"/>`; };
+  const tronco = (x, y0, y1, w) => `<path d="M${x - w} ${y0} Q${x + w * 3} ${(y0 + y1) / 2} ${x} ${y1} L${x + w} ${y1} Q${x + w * 4} ${(y0 + y1) / 2} ${x + w} ${y0}Z" fill="#050805"/>`;
+  const estrelas = [[1150,58,2.4],[1142,150,2.6],[1100,104,2],[1192,96,1.8],[1166,124,1.3]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r * 4}" fill="url(#brilho)"/><circle cx="${x}" cy="${y}" r="${r}" fill="#fff8e0"/>`).join('');
+  const poeira = Array.from({length: 40}, () => `<circle cx="${(R() * W).toFixed(0)}" cy="${(R() * 200).toFixed(0)}" r="${(R() * 1.1 + .2).toFixed(1)}" fill="#fff" opacity="${(R() * .5 + .1).toFixed(2)}"/>`).join('');
+  $('paisagem').innerHTML = `<defs>
+      <linearGradient id="ceu" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#07110d"/><stop offset=".45" stop-color="#173126"/><stop offset=".72" stop-color="#7d6a33"/><stop offset=".86" stop-color="#d9a64a"/></linearGradient>
+      <radialGradient id="sol" cx=".7" cy=".78" r=".38"><stop offset="0" stop-color="#ffd98a" stop-opacity=".9"/><stop offset=".35" stop-color="#e8a948" stop-opacity=".35"/><stop offset="1" stop-color="#e8a948" stop-opacity="0"/></radialGradient>
+      <radialGradient id="brilho"><stop offset="0" stop-color="#fff3c4" stop-opacity=".45"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+      <linearGradient id="nevoa" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9dcb4" stop-opacity="0"/><stop offset=".5" stop-color="#e9dcb4" stop-opacity=".22"/><stop offset="1" stop-color="#e9dcb4" stop-opacity="0"/></linearGradient>
+      <linearGradient id="escuro" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#07100b" stop-opacity=".9"/><stop offset=".55" stop-color="#07100b" stop-opacity=".15"/><stop offset="1" stop-color="#07100b" stop-opacity="0"/></linearGradient>
+      <linearGradient id="chao" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0f0b" stop-opacity="0"/><stop offset="1" stop-color="#0b0f0b"/></linearGradient>
+    </defs>
+    <rect width="${W}" height="${H}" fill="url(#ceu)"/><rect width="${W}" height="${H}" fill="url(#sol)"/>${poeira}${estrelas}
+    ${copa(300, 38, 70, 150, '#3b4a34', .75)}<rect y="250" width="${W}" height="90" fill="url(#nevoa)"/>
+    ${copa(335, 46, 50, 120, '#24321f')}<rect y="300" width="${W}" height="80" fill="url(#nevoa)" opacity=".7"/>
+    ${copa(380, 52, 40, 95, '#141d12')}
+    ${tronco(1290, 470, 170, 5)}${tronco(1395, 470, 120, 6)}${tronco(70, 470, 150, 5)}
+    ${palmeira(1290, 170, 120, false)}${palmeira(1395, 120, 150, true)}${palmeira(70, 150, 130, true)}
+    ${copa(430, 40, 30, 70, '#0a0f09')}
+    <rect width="${W}" height="${H}" fill="url(#escuro)"/><rect y="380" width="${W}" height="90" fill="url(#chao)"/>`;
+}
+function curvas(){
+  const R = rnd(42), W = 1600, H = 1000; let d = '';
+  for (const [cx, cy, n] of [[300, 260, 9], [1250, 640, 11], [820, 120, 6]]) {
+    const ph = R() * 6;
+    for (let k = 1; k <= n; k++) {
+      const r = k * 34; let p = '';
+      for (let i = 0; i <= 64; i++) { const a = i / 64 * Math.PI * 2, rr = r * (1 + .13 * Math.sin(3 * a + ph) + .07 * Math.sin(5 * a + ph * 2)); p += `${i ? 'L' : 'M'}${(cx + Math.cos(a) * rr * 1.3).toFixed(0)} ${(cy + Math.sin(a) * rr).toFixed(0)}`; }
+      d += `<path d="${p}Z" fill="none" stroke="#c9d4b8" stroke-width="${k % 4 ? 1 : 2}"/>`;
+    }
+  }
+  const s = $('topo-bg'); s.setAttribute('viewBox', `0 0 ${W} ${H}`); s.setAttribute('preserveAspectRatio', 'xMidYMid slice'); s.innerHTML = d;
+}
+const FUZIL = '<path d="M8 27 L58 23 L66 22 L66 38 L58 38 L16 48 L8 48Z"/><path d="M66 20 L176 20 Q180 20 180 24 L180 34 Q180 37 176 37 L66 37Z"/><path d="M106 37 L119 37 L113 56 L100 56Z"/><path d="M134 37 L149 37 L156 58 L142 60Z"/><path d="M180 23 L240 23 L240 34 L180 34Z"/><path d="M240 27 L292 27 L292 30.5 L240 30.5Z"/><path d="M264 27 L268 18 L272 18 L272 27Z"/><path d="M84 20 L88 12 L150 12 L154 20Z"/>';
+$('fuzil').innerHTML = FUZIL;
+
+/* =============================== frases =============================== */
+const FRASES = [
+  ['A vaga já tem dono. Ele só ainda não sabe se é você ou quem estudou mais hoje.'],
+  ['Ninguém chega a Resende por acaso. Chega quem cumpriu a semana.'],
+  ['Disciplina é fazer a lista quando a vontade já foi embora.'],
+  ['O nível 3 de hoje vira o nível 2 do mês que vem.'],
+  ['Cada bolinha marcada é um passo a menos até a farda.'],
+  ['Na prova não existe sorte. Existe a soma dos dias em que você não faltou.'],
+  ['Errou? Caderno de erros. É lá que a aprovação é construída.'],
+  ['O prestígio da farda se paga em horas de estudo, sem desconto.'],
+  ['A selva não pergunta se você está com vontade.'],
+  ['O concorrente também está cansado. A diferença é quem fecha a semana.'],
+  ['Silêncio, cadeira e caneta. É assim que se conquista uma vaga.'],
+  ['Hoje é mais um dia de missão. Cumpra a missão.'],
+  ['Você não precisa de motivação. Precisa do próximo módulo.'],
+  ['A aprovação é feita em dias comuns, longe de qualquer plateia.'],
+  ['Quem nivela no nível 4 não tem medo da prova.'],
+  ['Primeiro a missão, depois o descanso.'],
+  ['Um simulado corrigido vale mais que dez assistidos.'],
+  ['Não pare quando doer. Pare quando terminar.'],
+  ['O cadete que você vai ser agradece o estudante que você é hoje.'],
+  ['Pressão no estudo, calma na prova.'],
+  ['Constância vence talento que falta ao serviço.'],
+  ['Mil questões feitas não se esquecem no dia da prova.'],
+  ['Quem treina no difícil acha a prova justa.'],
+  ['Braço forte, mão amiga.', 'Lema do Exército Brasileiro'],
+  ['Selva!', 'Saudação dos guerreiros de selva'],
+  ['Sigam-me os que forem brasileiros!', 'Atribuída a Duque de Caxias, patrono do Exército']
+];
+(() => {
+  let ult = -1; try { ult = +localStorage.getItem('espcex-frase'); } catch {}
+  let i = Math.floor(Math.random() * FRASES.length); if (i === ult) i = (i + 1) % FRASES.length;
+  try { localStorage.setItem('espcex-frase', i); } catch {}
+  $('frase').textContent = FRASES[i][0]; $('fraseAutor').textContent = FRASES[i][1] || 'Operação EsPCEx';
+})();
+
+/* =============================== matérias e conteúdo =============================== */
+const S = {
+  mat:{n:'Matemática',c:'#e8743a',p:2,q:20}, por:{n:'Português',c:'#e8b84a',p:2,q:20}, fis:{n:'Física',c:'#9a7be0',p:1.5,q:12}, qui:{n:'Química',c:'#3fb5a8',p:1,q:12},
+  ing:{n:'Inglês',c:'#5b8ff0',p:1.5,q:12}, geo:{n:'Geografia',c:'#6cbf5f',p:1,q:12}, his:{n:'História',c:'#c98a5a',p:1,q:12},
+  red:{n:'Redação',c:'#e0607e'}, sim:{n:'Simulado',c:'#9aa596'}, taf:{n:'Preparo físico',c:'#a3b35c'}
+};
+const ORDEM = ['mat','por','fis','qui','ing','geo','his','red','sim','taf'];
+const PROVA = ['por','fis','qui','mat','ing','geo','his'];
+const LH = new Set(['por','ing','geo','his']); /* só estas têm 7/8 e 9/10 */
+
+/* grade de Matemática em ordem de pré-requisito: trigonometria antes de complexos, complexos junto de polinômios.
+   'v' = o Nunes já viu a teoria no Fênix. 'r' = semana de síntese (revisão de uma área, sem conteúdo novo). */
+const MAT = [['Conjuntos e Progressões','v'],['Funções (afim, quadrática, modular, composta e inversa)'],['Exponencial e Logaritmos','v'],['Trigonometria I: triângulo, leis dos senos e cossenos, ciclo'],['Trigonometria II: identidades, equações, arcos e funções'],['Matrizes, Determinantes e Sistemas','v'],['Análise Combinatória'],['Probabilidade'],['Geometria Plana I: triângulos, semelhança e relações métricas'],['Geometria Plana II: polígonos, circunferência e áreas'],['Geometria Espacial I: poliedros, prismas e pirâmides'],['Geometria Espacial II: cilindro, cone, esfera e sólidos de revolução'],['Geometria Analítica I: ponto e reta'],['Geometria Analítica II: circunferência e cônicas'],['Números Complexos','v'],['Polinômios'],['Equações Polinomiais'],['Binômio de Newton e Aritmética (razão, proporção, MDC, MMC)']];
+const MAT_R = [['Álgebra: conjuntos, progressões e funções',[0,1]],['Exponencial, logaritmos e trigonometria',[2,3,4]],['Matrizes, combinatória e probabilidade',[5,6,7]],['Geometria plana e espacial',[8,9,10,11]],['Geometria analítica',[12,13]],['Complexos, polinômios, binômio e aritmética',[14,15,16,17]]];
+MAT.push(...MAT_R.map(([n, idx]) => [n, 'r', idx]));
+const POR = ['Fonologia, Ortografia, Acentuação e Formação de Palavras','Substantivo e Artigo','Adjetivo, Numeral e Pronome','Verbo: tempos, modos e flexão','Advérbio, Preposição, Conjunção e Interjeição','Frase, Oração e Período; Sujeito e Predicado','Complementos Verbais, Vozes Verbais e Agente da Passiva','Adjunto Adnominal, Complemento Nominal, Aposto e Vocativo','Orações Coordenadas','Orações Subordinadas Substantivas e Adjetivas','Orações Subordinadas Adverbiais e Reduzidas','Concordância Verbal e Nominal','Regência e Crase','Colocação Pronominal e Pontuação','Semântica, Estilística e Funções da Linguagem','Interpretação de Texto, Tipologia e Gêneros','Literatura: Trovadorismo, Humanismo, Classicismo e Quinhentismo','Literatura: Barroco e Arcadismo','Literatura: Romantismo','Literatura: Realismo, Naturalismo e Parnasianismo','Literatura: Simbolismo e Pré-Modernismo','Literatura: Modernismo 1ª fase','Literatura: Modernismo 2ª e 3ª fases','Literatura: Tendências Contemporâneas e Acordo Ortográfico'];
+const ING = ['Nouns','Numbers','Articles','Pronouns','Possessives e Determiners','Quantifiers','Adjectives: comparatives e superlatives','Adverbs','Prepositions','Conjunctions e Linking words','Simple Present e Present Continuous','Simple Past e Past Continuous','Future forms','Perfect tenses','Modal auxiliaries','Passive voice','Conditionals','Reported speech','Wh-questions e Question tags','Word formation: prefixes e suffixes','Relative pronouns','Gerund e Infinitive','Phrasal verbs','False cognates'];
+const FIS = ['Introdução, Vetores e MRU','MRUV, Queda Livre e Lançamento Vertical','Gráficos, Cinemática Vetorial e Lançamento Oblíquo','Movimento Circular (MCU)','Dinâmica: Leis de Newton','Dinâmica: atrito, plano inclinado e força centrípeta','Trabalho, Potência, Rendimento e Energia','Impulso, Quantidade de Movimento e Choques','Estática do ponto e do corpo extenso','Hidrostática','Gravitação e Leis de Kepler','Termometria e Dilatação','Calorimetria, Mudanças de Fase e Propagação do Calor','Gases Ideais, Termodinâmica e Máquinas Térmicas','Óptica: reflexão, espelhos planos e esféricos','Óptica: refração, lentes, olho humano e instrumentos','MHS e Ondas','Acústica e Efeito Doppler','Eletrostática: carga, eletrização e Lei de Coulomb','Campo, Potencial, Trabalho e Condutores em equilíbrio','Capacitores','Eletrodinâmica: corrente, resistores, associações e potência','Geradores, Receptores, Medidores e Leis de Kirchhoff','Magnetismo, Indução, Corrente Alternada, Transformadores e Ondas Eletromagnéticas'];
+const QUI = ['Matéria, Propriedades e Separação de Misturas','Modelos Atômicos, Atomística e Distribuição Eletrônica','Tabela Periódica e Propriedades Periódicas','Ligações Químicas','Geometria Molecular, Polaridade e Forças Intermoleculares','Nox e Funções Inorgânicas: ácidos e bases','Funções Inorgânicas: sais, óxidos e reações','Reações, Balanceamento e Oxirredução','Grandezas Químicas: mol, massa molar e Avogadro','Leis Ponderais, Leis Volumétricas e Estequiometria','Estudo dos Gases','Soluções: concentrações, diluição, mistura e titulação','Propriedades Coligativas','Termoquímica','Cinética Química','Equilíbrio Químico','Equilíbrio Iônico: pH, pOH, hidrólise, Kps e tampão','Eletroquímica: pilhas','Eletrólise e Leis de Faraday','Radioatividade','Orgânica: carbono, cadeias e hidrocarbonetos','Funções Orgânicas','Isomeria','Reações Orgânicas, Polímeros, Biomoléculas, Petróleo e Biocombustíveis'];
+const GEO = ['Cartografia, Coordenadas e Fusos','Geologia e Geomorfologia','Pedologia e Recursos Minerais','Hidrografia Mundial, Oceanos e Correntes','Climatologia: atmosfera, El Niño e aquecimento global','Painel Climato-Botânico e Domínios Naturais','Impactos Ambientais','População Mundial e Transição Demográfica','Urbanização Mundial e Indicadores Socioeconômicos','Agricultura Mundial, Estrutura Agrária e Fome','Industrialização, Revoluções Industriais e Energia','Globalização, Transportes, Blocos Econômicos e DIT','Geopolítica, Estado Nacional e Migrações','Brasil: posição, limites, fusos, fronteiras e ZEE',"Brasil: relevo (Aroldo, Ab'Saber e Ross) e climas",'Brasil: domínios morfoclimáticos, hidrografia e aquíferos','Brasil: formação territorial, industrialização e polos','Brasil: agropecuária, mineração e energia','Brasil: população, migrações, IDH e trabalho','Brasil: urbanização, metrópoles, RIDEs, regiões do IBGE e Mercosul'];
+const HIS = ['Idade Média: sociedade feudal e renascimento comercial','Formação dos Estados Nacionais e Antigo Regime','Expansão Marítima','Renascimento, Revolução Científica, Reforma e Contrarreforma','Colonização Europeia na América','Brasil: pré-colonial, 1ª fase da colonização e União Ibérica','Brasil: invasões holandesas, expansão territorial e revoltas nativistas','Revoluções Inglesas e Revolução Industrial','Iluminismo, Despotismo Esclarecido e Independência dos EUA','Brasil: mineração, Conjuração Mineira e Conjuração Baiana','Revolução Francesa, Napoleão e Congresso de Viena','Ideologias dos séculos XIX e XX','Brasil: Período Joanino, Independência e Primeiro Reinado','Brasil: Período Regencial e Segundo Reinado','Brasil: crise da Monarquia e Proclamação da República','Imperialismo e Primeira Guerra Mundial','Brasil: República Velha','Entreguerras e Segunda Guerra Mundial','Brasil: Era Vargas e a Segunda Guerra','Guerra Fria, Descolonização e Conflitos','Brasil: República de 1945 a 1964','Brasil: de 1964 a 1985','Brasil: Nova República (desde 1985)','Fim do século XX e início do XXI: queda do socialismo, Golfo, 11 de setembro e globalização'];
+/* temas reais de cada matéria (sem as semanas de síntese de Matemática) */
+const CONT = {mat: MAT.filter(x => x[1] !== 'r').map(x => x[0]), por: POR, fis: FIS, qui: QUI, ing: ING, geo: GEO, his: HIS};
+const TEMA = {mat: MAT.map(x => x[1] === 'r' ? null : x[0]), por: POR, fis: FIS, qui: QUI, ing: ING, geo: GEO, his: HIS};
+
+/* =============================== regras de nivelamento ===============================
+   Exatas (Matemática, Física e Química) têm níveis; Português, Inglês, Geografia e História usam banco de nível único.
+   Primeiro contato com um conteúdo: SEMPRE nível 2.
+   Exatas, da semana 6 em diante: além do nível 2 do conteúdo novo, nível 3 do conteúdo de 5 semanas antes.
+   Revisões duplas (antes de fechar o edital): nível 3 nos conteúdos mais antigos e nível 2 nos 3 mais recentes.
+   Nível 4 só depois de fechar o edital, sempre junto com nível 3 e nível 2 de outros conteúdos.
+   Linguagens e humanas: a fração aperta, 4/5 (conteúdos 1 a 11), 7/8 (12 a 17) e 9/10 (18 a 24).
+   Nunca dois nivelamentos do mesmo conteúdo na mesma semana. */
+const EXA = new Set(['mat','fis','qui']);
+const fracao = (s, c) => EXA.has(s) ? [4,5] : c <= 10 ? [4,5] : c <= 16 ? [7,8] : [9,10];
+const niv = (s, c, n) => [...fracao(s, c), EXA.has(s) ? n : 0];
+const bateria = (s, n, area) => EXA.has(s) ? `Bateria cronometrada nível ${n}: ${area}` : `Bateria cronometrada de 20 questões: ${area}`;
+const FASES = {1:'Fase 1 · Recruta', 2:'Fase 2 · Combatente', 3:'Fase 3 · Guerreiro de selva', 4:'Fase 4 · Tropa de elite'};
+const fase = c => c < 6 ? 1 : c < 12 ? 2 : c < 18 ? 3 : 4;
+
+const tk = (s, txt, x = {}) => ({s, txt, ...x});
+const nv = (s, [a, t, n], tema, temas, x = {}) => tk(s, `Nivelar ${a}/${t} ${n ? 'nível ' + n : '(nível único)'}: ${tema}`, {niv:{a, t, n}, tema, temas, ...x});
+const juntar = l => l.join('; ');
+const temasBloco = (s, a, b) => { const r = []; for (let c = Math.max(0, a); c <= b; c++) if (TEMA[s][c]) r.push(TEMA[s][c]); return r; };
+/* nivelamento de um conjunto de conteúdos: com até 2 temas, cita os nomes; com mais, cita o intervalo de semanas */
+function nvFaixa(s, lv, a, b){
+  const t = temasBloco(s, a, b); if (!t.length) return [];
+  const curto = x => x.split(/[:(]/)[0].trim();
+  return [nv(s, lv, t.length <= 3 ? juntar(t) : `de ${curto(t[0])} até ${curto(t[t.length - 1])} (${t.length} conteúdos)`, t)];
+}
+function topico(s, tema, c){
+  return [tk(s, `Ver todo o módulo de ${tema}`, {tema, cont:1}), tk(s, `Fazer todas as listas do módulo de ${tema}`, {tema, cont:1}), nv(s, niv(s, c, 2), tema, [tema], {cont:1})];
+}
+/* exatas da semana 6 em diante: nível 3 do conteúdo visto 5 semanas antes */
+function aprofunda(s, c){
+  const t = c >= 5 && TEMA[s][c - 5]; if (!t) return [];
+  return [nv(s, niv(s, c, 3), t, [t], {cont:1}), tk(s, `Refazer as erradas de ${t}`, {tema:t})];
+}
+function topicoMat(c){
+  const [tema, m, idx] = MAT[c];
+  if (m === 'r') {
+    const outro = MAT_R[(c - 18 + 3) % 6], t2 = outro[1].map(i => CONT.mat[i]), t1 = idx.map(i => CONT.mat[i]);
+    return [tk('mat', `Lista de revisão do Fênix: ${tema}`, {tema}), nv('mat', niv('mat', c, 2), tema, t1), nv('mat', niv('mat', c, 3), outro[0], t2), tk('mat', 'Refazer as erradas da semana')];
+  }
+  if (m === 'v') return [tk('mat', `Revisar o módulo de ${tema} (teoria já vista no Fênix)`, {tema, cont:1}), tk('mat', `Fazer as listas que faltam de ${tema}`, {tema, cont:1}), nv('mat', niv('mat', c, 2), tema, [tema], {cont:1}), ...aprofunda('mat', c)];
+  return [...topico('mat', tema, c), ...aprofunda('mat', c)];
+}
+function treino(f){
+  return [
+    ['Corrida contínua de 25 min, 3 vezes na semana','Barra: 4 séries até a falha','Flexão: 4 séries de 12','Abdominal supra: 4 séries de 20'],
+    ['Corrida de 30 min com 6 tiros de 1 min','Barra: 5 séries até a falha (meta: 3 limpas)','Flexão: 5 séries de 15','Abdominal supra: 4 séries de 25'],
+    ['Corrida de 35 min e 8 tiros de 400 m','Barra: 5 séries de 3 limpas','Flexão: 5 séries de 20','Abdominal supra: 3 min seguidos (meta: 35)'],
+    ['Teste de 12 min (meta: 2.450 m ou mais)','Barra: 6 séries de 4 limpas','Flexão: 3 séries no máximo (meta: 30)','Abdominal supra: 3 min (meta: 40)']
+  ][f - 1].map(x => tk('taf', x));
+}
+const textos = () => [tk('ing','8 textos tipo 1'), tk('ing','4 textos tipo 2'), tk('ing','Revisão completa no Anki ou Quizlet')];
+
+/* =============================== semanas =============================== */
+const SEMANAS = [];
+const TOTAL = 24;
+for (let c = 0; c < TOTAL; c++) {
+  const f = fase(c), it = [];
+  it.push(...topicoMat(c));
+  it.push(...topico('por', POR[c], c));
+  if (c === 0) it.push(tk('por','Refazer a prova de Português da EEAR e corrigir os erros'));
+  it.push(...topico('fis', FIS[c], c), ...aprofunda('fis', c), ...topico('qui', QUI[c], c), ...aprofunda('qui', c));
+  it.push(...textos(), tk('ing', `Matéria: ${ING[c]} (teoria e questões)`, {tema: ING[c], cont:1}), nv('ing', niv('ing', c, 2), ING[c], [ING[c]], {cont:1}));
+  if (GEO[c]) it.push(...topico('geo', GEO[c], c));
+  it.push(...topico('his', HIS[c], c));
+  if (c === 0) it.push(tk('red','Estudar a estrutura da dissertação argumentativa (25 a 30 linhas, 3ª pessoa)'));
+  else if (c === 1) it.push(tk('red','Montar repertório: 10 citações, dados e fatos para usar em qualquer tema'), tk('red','Escrever a 1ª redação e lançar a nota no banco de redações'));
+  else it.push(tk('red', f >= 3 ? 'Escrever 2 redações cronometradas e lançar as notas' : 'Escrever 1 redação cronometrada e lançar a nota'), tk('red','Reescrever o trecho que perdeu mais ponto'));
+  if (f >= 3) it.push(tk('sim', `Mini simulado de ${c % 2 ? 'Matemática e Física' : 'Português e Química'} no modo prova, com nota lançada`));
+  it.push(...treino(f), tk('taf','Lançar as marcas da semana no diário físico'));
+  SEMANAS.push({tipo:'conteudo', fase:f, c, titulo:`Conteúdo ${c + 1}`, sub:FASES[f], itens:it});
+  if ((c + 1) % 6 === 0 && c + 1 < TOTAL) SEMANAS.push(revisao(c, (c + 1) / 6));
+}
+/* Revisão n: revisa todo o conteúdo visto até ali. Exatas: nível 3 nos conteúdos mais antigos e nível 2 nos 3 mais recentes.
+   Linguagens e humanas: nível único do bloco recente e de todo o conteúdo anterior. */
+function revisao(b, n){
+  const it = [];
+  for (const s of ['mat','por','fis','qui','ing','geo','his']) {
+    if (!temasBloco(s, 0, b).length) continue;
+    it.push(tk(s, `Revisar resumos e mapas de todo o conteúdo visto (semanas de conteúdo 1 a ${b + 1})`), tk(s, 'Lista de revisão do Fênix de todo o conteúdo visto'));
+    if (EXA.has(s)) it.push(...nvFaixa(s, niv(s, b, 3), 0, b - 3), ...nvFaixa(s, niv(s, b, 2), b - 2, b));
+    else it.push(...nvFaixa(s, niv(s, b, 0), b - 5, b), ...nvFaixa(s, niv(s, b, 0), 0, b - 6));
+    it.push(tk(s, 'Refazer todo o caderno de erros até aqui'), tk(s, 'Refazer as questões dos 3 temas com mais erros'));
+  }
+  it.push(...textos(), tk('ing','Prova anterior de Inglês da EsPCEx, corrigida'));
+  it.push(tk('red','Escrever 5 redações cronometradas e lançar as notas'), tk('red','Comparar com a primeira redação do plano e listar o que ainda falha'));
+  it.push(tk('sim','Simulado 1º dia no modo prova: Português, Física, Química e Redação em 4h30'), tk('sim','Simulado 2º dia no modo prova: Matemática, Inglês, Geografia e História em 4h30'), tk('sim','Simulado completo extra (prova anterior, 2 dias)'), tk('sim','Refazer cada questão errada dos simulados'));
+  it.push(...treino(fase(b)), tk('taf','Simulado do exame físico: 12 min, barra, flexão e abdominal'), tk('taf','Corrida longa de 45 min'));
+  return {tipo:'revisao', dupla:true, fase:fase(b), titulo:`Revisão ${n}`, sub:'Semana dupla · carga de duas semanas e meia', itens:it};
+}
+/* edital fechado: nível 4 em exatas, sempre acompanhado de nível 3 e nível 2 em outros conteúdos */
+const AREAS = {
+  mat:['Álgebra: conjuntos, funções, exponencial, logaritmos e progressões','Trigonometria','Matrizes, determinantes, sistemas, combinatória e probabilidade','Geometria plana e espacial','Geometria analítica','Complexos, polinômios, binômio e aritmética'],
+  fis:['Cinemática e dinâmica','Energia, impulso, estática, hidrostática e gravitação','Termologia','Óptica e ondas','Eletrostática e capacitores','Eletrodinâmica e magnetismo'],
+  qui:['Química geral e tabela periódica','Ligações, funções inorgânicas e reações','Estequiometria, gases e soluções','Termoquímica, cinética e equilíbrio','Eletroquímica, radioatividade e coligativas','Orgânica'],
+  por:['Morfologia','Sintaxe do período simples','Sintaxe do período composto','Concordância, regência, crase e pontuação','Semântica, estilística e interpretação','Literatura'],
+  ing:['Interpretação de textos longos','Verb tenses','Modals, conditionals e passive','Vocabulário e false cognates','Pronouns, determiners e quantifiers','Linking words e word formation'],
+  geo:['Cartografia e geografia física','Geografia humana e econômica mundial','Geopolítica e globalização','Brasil: espaço natural','Brasil: espaço econômico','Brasil: população e urbanização'],
+  his:['Idade Média ao Antigo Regime','Revoluções dos séculos XVII a XIX','Guerras mundiais e Guerra Fria','Brasil Colônia','Brasil Império','Brasil República']
+};
+for (let g = 0; g < 2; g++) {
+  const it = [];
+  for (const s of ['mat','por','fis','qui','ing','geo','his']) {
+    it.push(tk(s, 'Revisar resumos e mapas de todo o edital'));
+    if (EXA.has(s)) {
+      const [f4, f3, f2] = g === 0 ? [[0,7],[16,23],[8,15]] : [[16,23],[8,15],[0,7]];
+      it.push(...nvFaixa(s, niv(s, 23, 4), ...f4), ...nvFaixa(s, niv(s, 23, 3), ...f3), ...nvFaixa(s, niv(s, 23, 2), ...f2));
+    } else it.push(...nvFaixa(s, niv(s, 23, 0), g ? 12 : 0, g ? 23 : 11));
+    it.push(tk(s, 'Refazer todo o caderno de erros da matéria'));
+  }
+  it.push(...textos(), tk('ing','Duas provas anteriores de Inglês, corrigidas'), tk('red','Escrever 5 redações cronometradas e lançar as notas'));
+  it.push(tk('sim','Simulado completo 1 (2 dias) no modo prova'), tk('sim','Simulado completo 2 (2 dias) no modo prova'), tk('sim','Simulado de peso 2: Português e Matemática'), tk('sim','Refazer cada erro dos simulados'));
+  it.push(tk('taf','Simulado do exame físico'), tk('taf','Segundo simulado do exame físico, 4 dias depois'), ...treino(4).slice(1));
+  SEMANAS.push({tipo:'final', dupla:true, fase:4, titulo:`Revisão geral ${g + 1}`, sub:'Semana dupla · edital fechado, só revisão', itens:it});
+}
+for (let a = 0; a < 6; a++) {
+  const it = [];
+  for (const s of ['mat','por','fis','qui','ing','geo','his']) {
+    if (EXA.has(s)) it.push(nv(s, niv(s, 23, 4), AREAS[s][a], []), nv(s, niv(s, 23, 3), AREAS[s][(a + 2) % 6], []), nv(s, niv(s, 23, 2), AREAS[s][(a + 4) % 6], []));
+    else it.push(nv(s, niv(s, 23, 0), AREAS[s][a], []), tk(s, bateria(s, 0, AREAS[s][(a + 3) % 6])));
+    it.push(tk(s, 'Refazer as erradas da semana'));
+  }
+  it.push(...textos(), tk('ing','Prova anterior de Inglês, corrigida'), tk('red','Escrever 3 redações cronometradas e lançar as notas'));
+  it.push(tk('sim', `Prova anterior completa da EsPCEx (${2026 - a}) nos 2 dias, no modo prova`));
+  if (a >= 2) it.push(tk('sim','Segundo simulado completo da semana, em outro dia'));
+  it.push(tk('sim','Refazer cada erro dos simulados'), tk('sim','Refazer o caderno de erros inteiro'));
+  it.push(tk('taf', a % 2 ? 'Teste de 12 min (meta: 2.600 m)' : 'Simulado do exame físico'), ...treino(4).slice(1));
+  SEMANAS.push({tipo:'aprof', fase:4, titulo:`Aprofundamento ${a + 1}`, sub: a < 3 ? 'Desafio e simulados até a prova' : 'Semana extra: só se der tempo antes da prova', itens:it});
+}
+let slot = 0;
+SEMANAS.forEach((w, i) => { w.n = i + 1; slot++; w.ini = slot; w.rot = w.dupla ? `${slot}/${slot + 1}` : `${slot}`; if (w.dupla) slot++; w.fimS = slot; w.itens.forEach((t, k) => { t.id = `v6-${i + 1}-${k}`; t.w = i + 1; }); });
+const TOTAL_SLOTS = slot;
+const ULT_CONT = SEMANAS.filter(w => w.tipo === 'conteudo').pop();
+const TODAS = SEMANAS.flatMap(w => w.itens);
+const POR_ID = Object.fromEntries(TODAS.map(t => [t.id, t]));
+
+/* =============================== estado =============================== */
+const KEY = 'planner-espcex-nunes-v6';
+const BASE = {feito:{}, tent:{}, sem:{}, prova:'2027-09-12', metaH:10, erros:[], sims:[], corte:'', sess:[], taf:[], reds:[], esp:{}, tm:null, prov:null, fc:{}, fcUser:[], diario:{}, conq:{}, lemb:{ini:'07:00', rev:'19:00', domH:'18:00', dom:true}};
+let E = structuredClone(BASE);
+try { const x = JSON.parse(localStorage.getItem(KEY)); if (x && x.feito) E = Object.assign(structuredClone(BASE), x); } catch {}
+const salvar = () => { try { localStorage.setItem(KEY, JSON.stringify(E)); } catch {} };
+const fechada = n => !!(E.sem[n] && E.sem[n].fim);
+const atualN = () => (SEMANAS.find(w => !fechada(w.n)) || SEMANAS[SEMANAS.length - 1]).n;
+let ver = atualN();
+if (!E.sem[ver]) { E.sem[ver] = {inicio: Date.now()}; salvar(); }
+
+/* =============================== PDFs =============================== */
+let DB = null, PDFS = [];
+const abrirDB = () => new Promise(r => { try { const q = indexedDB.open('planner-espcex-pdfs', 1); q.onupgradeneeded = () => q.result.createObjectStore('pdf', {keyPath:'id'}); q.onsuccess = () => r(q.result); q.onerror = () => r(null); } catch { r(null); } });
+const st = m => DB.transaction('pdf', m).objectStore('pdf');
+const lerPDFs = () => new Promise(r => { if (!DB) return r([]); const q = st('readonly').getAll(); q.onsuccess = () => r(q.result.map(p => ({id:p.id, chave:p.chave, nome:p.nome}))); q.onerror = () => r([]); });
+function guardar(chave, files){
+  if (!DB) { toast('Este navegador não deixou guardar PDFs.'); return Promise.resolve(); }
+  return Promise.all([...files].map(f => new Promise(r => { const q = st('readwrite').put({id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), chave, nome:f.name, blob:f}); q.onsuccess = r; q.onerror = r; })))
+    .then(lerPDFs).then(l => { PDFS = l; render(); });
+}
+const pegar = id => new Promise(r => { const q = st('readonly').get(id); q.onsuccess = () => r(q.result); q.onerror = () => r(null); });
+const apagar = id => new Promise(r => { const q = st('readwrite').delete(id); q.onsuccess = r; q.onerror = r; }).then(lerPDFs).then(l => { PDFS = l; render(); });
+
+/* =============================== cálculos =============================== */
+const POSTOS = [[0,'Recruta'],[8,'Soldado'],[20,'Cabo'],[35,'3º Sargento'],[50,'2º Sargento'],[65,'1º Sargento'],[80,'Subtenente'],[100,'Pronto para a prova']];
+const slotsFeitos = () => SEMANAS.filter(w => fechada(w.n)).reduce((s, w) => s + (w.dupla ? 2 : 1), 0);
+const postoAtual = () => { const p = Math.round(slotsFeitos() / TOTAL_SLOTS * 100); let r = 0; POSTOS.forEach((x, i) => { if (p >= x[0]) r = i; }); return r; };
+function divisa(k){
+  if (k === 0) return '<svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="7" fill="none" stroke="#e8b84a" stroke-width="2.2"/></svg>';
+  if (k >= 7) return '<svg viewBox="0 0 30 30"><path d="M15 2l3.6 8.2 8.9.7-6.8 5.8 2.1 8.7L15 20.8l-7.8 4.6 2.1-8.7L2.5 10.9l8.9-.7z" fill="#e8b84a"/></svg>';
+  let d = '';
+  for (let i = 0; i < Math.min(k, 3); i++) d += `<path d="M5 ${5 + i * 7} L15 ${11 + i * 7} L25 ${5 + i * 7}" stroke="#e8b84a" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  for (let i = 3; i < k; i++) d += `<path d="M7 ${26 - (i - 3) * 4} h16" stroke="#e8b84a" stroke-width="2.4" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 30 30">${d}</svg>`;
+}
+const timerMin = () => E.tm ? Math.floor((E.tm.acc + (E.tm.run ? Date.now() - E.tm.run : 0)) / 60000) : 0;
+const minHoje = () => E.sess.filter(x => x.ts >= hoje0()).reduce((s, x) => s + x.min, 0) + timerMin();
+/* ritmo: semanas (slots) por dia desde o início; sem semana fechada, usa 7 dias por semana */
+function ritmo(){
+  const ini = Math.min(...Object.values(E.sem).map(x => x.inicio).filter(Boolean));
+  const f = slotsFeitos();
+  if (!f || !isFinite(ini)) return {porDia: 1 / 7, real: false, ini: isFinite(ini) ? ini : Date.now()};
+  return {porDia: f / Math.max(1, (Date.now() - ini) / DIA), real: true, ini};
+}
+function quando(slotAlvo){ const r = ritmo(), f = slotsFeitos(); const base = f ? Date.now() : (E.sem[atualN()] && E.sem[atualN()].inicio) || Date.now(); return base + Math.max(0, slotAlvo - f) / r.porDia * DIA; }
+const INTERV = [1, 7, 30];
+function revisoesHoje(){
+  const r = [], agora = Date.now();
+  for (const [k, v] of Object.entries(E.esp)) INTERV.forEach((d, i) => { if (!v.f[i] && agora >= v.base + d * DIA && (i === 0 || v.f[i - 1])) r.push({k, i, d, s:k.split('|')[0], tema:k.split('|').slice(1).join('|')}); });
+  return r;
+}
+function nivelTema(s, tema){
+  let n = 0, teo = false;
+  for (const t of TODAS) if (t.s === s && E.feito[t.id]) { if (t.niv && t.temas && t.temas.includes(tema)) n = Math.max(n, t.niv.n || 2); else if (t.cont && t.tema === tema) teo = true; }
+  return n || (teo ? 1 : 0);
+}
+
+/* =============================== abas =============================== */
+const ABAS = [['semana','Semana'],['hoje','Hoje'],['prova','Modo prova'],['formulas','Fórmulas'],['erros','Caderno de erros'],['simulados','Simulados'],['estudo','Horas de estudo'],['fisico','Preparo físico'],['redacoes','Redações'],['edital','Edital e prova'],['biblioteca','PDFs'],['ajustes','Ajustes e backup']];
+let aba = ABAS.some(a => a[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'semana';
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (ABAS.some(a => a[0] === h)) { aba = h; render(); } });
+
+/* =============================== render =============================== */
+function render(){
+  const at = atualN(), pk = postoAtual();
+  const cont = SEMANAS.filter(w => w.tipo === 'conteudo');
+  const edital = Math.round(cont.filter(w => fechada(w.n)).length / cont.length * 100);
+  const faltam = E.prova ? Math.ceil((new Date(E.prova + 'T08:00') - Date.now()) / DIA) : null;
+  const fechaEd = fechada(ULT_CONT.n) ? E.sem[ULT_CONT.n].fim : quando(ULT_CONT.fimS);
+  $('chapaPosto').textContent = 'POSTO: ' + POSTOS[pk][1].toUpperCase();
+  $('chapaFase').textContent = FASES[SEMANAS[at - 1].fase].toUpperCase();
+  $('placar').innerHTML = `
+    <div class="posto">${divisa(pk)}<div><b>${POSTOS[pk][1]}</b><span>posto no plano</span></div></div>
+    <div><b>${SEMANAS[at - 1].rot}<small style="font-size:16px;color:var(--mute)"> / ${TOTAL_SLOTS}</small></b><span>semana atual</span></div>
+    <div><b>${edital}%</b><span>do edital estudado</span></div>
+    <div><b>${hm(minHoje())}</b><span>estudo hoje · meta de ${E.metaH}h</span></div>
+    <div><b>${faltam != null && faltam >= 0 ? faltam : '–'}</b><span>dias até a prova</span></div>
+    <div><b>${dcurta(fechaEd)}</b><span>${fechada(ULT_CONT.n) ? 'edital fechado' : 'previsão do fim do edital'}</span></div>`;
+  const nErr = E.erros.filter(x => !x.ok).length, nRev = revisoesHoje().length;
+  $('abas').innerHTML = ABAS.map(([k, n]) => `<a href="#${k}" class="${k === aba ? 'on' : ''}">${n}${k === 'erros' && nErr ? `<em>${nErr}</em>` : ''}${k === 'hoje' && nRev ? `<em>${nRev}</em>` : ''}</a>`).join('');
+  ({semana, hoje, prova: provaV, formulas: formulasV, erros, simulados, estudo, fisico, redacoes, edital: editalV, biblioteca, ajustes})[aba]();
+  checaConquistas();
+  const ic = {hoje:'<path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>', semana:'<rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2"/>', prova:'<path d="M7 3h10v18H7z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10 8h4M10 12h4M10 16h2" stroke="currentColor" stroke-width="2"/>', formulas:'<path d="M5 6h8l-5 6 5 6H5M15 9l4 6M19 9l-4 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'};
+  $('baixo').innerHTML = [['hoje','Hoje'],['semana','Semana']].map(([k, n]) => `<a href="#${k}" class="${aba === k ? 'on' : ''}"><svg viewBox="0 0 24 24">${ic[k]}</svg>${n}</a>`).join('')
+    + '<button class="foco" data-foco=""><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>Foco</button>'
+    + [['prova','Prova'],['formulas','Fórmulas']].map(([k, n]) => `<a href="#${k}" class="${aba === k ? 'on' : ''}"><svg viewBox="0 0 24 24">${ic[k]}</svg>${n}</a>`).join('');
+}
+
+function linhaTarefa(t, editavel, comMateria){
+  const on = !!E.feito[t.id], np = PDFS.filter(x => x.chave === t.id).length, tent = E.tent[t.id] || [];
+  let meta = '';
+  if (on) meta = `<span class="meta ok">Cumprido em ${dth(E.feito[t.id])}${t.niv && tent.length ? ` · ${tent[tent.length - 1].a}/${t.niv.t} na ${tent.length}ª tentativa` : ''}</span>`;
+  else if (tent.length) meta = `<span class="meta">Tentativas: ${tent.map(x => `${x.a}/${t.niv.t}`).join(', ')} · meta ${t.niv.a}/${t.niv.t}</span>`;
+  return `<li class="tk"><button class="dot ${t.niv ? 'nv' : ''} ${on ? 'on' : ''}" data-t="${t.id}" ${editavel ? '' : 'disabled'} aria-pressed="${on}" aria-label="${esc(t.txt)}"></button>
+    <div class="tx ${on ? 'f' : ''}">${comMateria ? `<b style="color:${S[t.s].c};font-size:13px">${S[t.s].n}</b> · ` : ''}<span class="lbl">${esc(t.txt)}</span>${t.niv ? `<em class="lv l${t.niv.n}">${t.niv.a}/${t.niv.t} · ${t.niv.n ? 'N' + t.niv.n : 'único'}</em>` : ''}${meta}</div>
+    <span class="acs">${t.tema || t.niv ? `<button class="mini" data-errei="${t.id}" title="Lançar erro no caderno">Errei</button>` : ''}<button class="mini ${np ? 'tem' : ''}" data-p="${t.id}" title="PDFs da tarefa">PDF${np ? ' ' + np : ''}</button></span></li>`;
+}
+function cards(itens, editavel){
+  return `<div class="grid">${ORDEM.map(s => [s, itens.filter(t => t.s === s)]).filter(([, l]) => l.length).map(([s, l]) => {
+    const d = l.filter(t => E.feito[t.id]).length;
+    return `<div class="card" style="--cor:${S[s].c}"><h3><i></i>${S[s].n}<small>${d}/${l.length}</small></h3><ul>${l.map(t => linhaTarefa(t, editavel)).join('')}</ul></div>`;
+  }).join('')}</div>`;
+}
+function topTemasErro(n){
+  const m = {}; E.erros.filter(x => !x.ok).forEach(x => { const k = `${S[x.s].n}: ${x.tema}`; m[k] = (m[k] || 0) + 1; });
+  return Object.entries(m).sort((a, b) => b[1] - a[1]).slice(0, n).map(([k, v]) => `${esc(k)} (${v})`).join('; ');
+}
+
+function semana(){
+  const at = atualN(), w = SEMANAS[ver - 1];
+  const editavel = w.n === at && !fechada(w.n);
+  const fw = w.itens.filter(t => E.feito[t.id]).length, tudo = fw === w.itens.length, se = E.sem[w.n] || {};
+  let info = w.sub;
+  if (fechada(w.n)) info += ` · cumprida em ${dt(se.fim)}${se.inicio ? `, em ${Math.max(1, Math.ceil((se.fim - se.inicio) / DIA))} dia(s)` : ''}`;
+  else if (editavel && se.inicio) info += ` · dia ${Math.floor((Date.now() - se.inicio) / DIA) + 1}, começou em ${dt(se.inicio)}`;
+  const c = n => w.itens.filter(t => t.niv && t.niv.n === n).length;
+  const grupos = [['conteudo','Conteúdo do edital'],['revisao','Revisões duplas'],['final','Revisão geral'],['aprof','Aprofundamento']];
+  const trilho = grupos.map(([tp, nome]) => `<h4 class="c">${nome.toUpperCase()}</h4>` + SEMANAS.filter(x => x.tipo === tp).map(x => {
+    const cls = [fechada(x.n) ? 'ok' : '', x.n === at && !fechada(x.n) ? 'at' : '', x.n > at ? 'tr' : '', x.tipo !== 'conteudo' ? 'rv' : '', x.n === ver ? 'sel' : ''].join(' ');
+    const rot = x.tipo === 'conteudo' ? MAT[x.c][0].split(':')[0].split('(')[0] : x.titulo;
+    return `<button class="${cls}" data-w="${x.n}"><span class="st"></span><span class="n">S${x.rot}</span><span class="t">${esc(rot)}</span></button>`;
+  }).join('')).join('');
+  const top = topTemasErro(3);
+  $('main').innerHTML = `<div class="layout"><aside class="trilho" aria-label="Semanas">${trilho}</aside><div>
+    <div class="titulo"><div>
+      <div class="chips"><span class="chip ${w.tipo === 'conteudo' ? '' : 'a'}">${{conteudo:'Conteúdo', revisao:'Revisão dupla', final:'Revisão geral dupla', aprof:'Aprofundamento'}[w.tipo]}</span>${fechada(w.n) ? '<span class="chip v">Cumprida</span>' : editavel ? '<span class="chip g">Em andamento</span>' : ''}${c(2) ? `<span class="chip g">${c(2)} nivelamentos N2</span>` : ''}${c(3) ? `<span class="chip o">${c(3)} nivelamentos N3</span>` : ''}${c(4) ? `<span class="chip r">${c(4)} nivelamentos N4</span>` : ''}${c(0) ? `<span class="chip a">${c(0)} de nível único</span>` : ''}</div>
+      <h2>Semana ${w.rot} · ${esc(w.titulo)}</h2><p>${esc(info)}</p></div>
+      <div class="resumo"><b>${fw}/${w.itens.length}</b><div class="prog"><i style="width:${fw / w.itens.length * 100}%"></i></div></div></div>
+    ${w.n > at ? `<div class="nota n">Esta semana abre quando a semana ${SEMANAS[at - 1].rot} for cumprida. Dá para ver o que vem, mas as bolinhas só funcionam na semana atual.</div>` : ''}
+    ${w.tipo === 'revisao' ? `<div class="nota a">Semana dupla de revisão, com carga de duas semanas e meia. Nada de conteúdo novo: revisa tudo o que foi visto até aqui, caderno de erros, nas exatas, nível 3 nos conteúdos mais antigos e nível 2 nos mais recentes; em linguagens e humanas, nível único. Três simulados. Nível 4 só depois de fechar o edital.${top ? ` Temas com mais erros: <b>${top}</b>.` : ''}</div>` : ''}
+    ${w.tipo === 'final' || w.tipo === 'aprof' ? `<div class="nota r">Edital fechado. Daqui até a prova é só revisão, desafio e simulado.${top ? ` Foco: <b>${top}</b>.` : ''}</div>` : ''}
+    <p class="lbl2" style="margin:-4px 0 14px">Bolinha tracejada é nivelamento: ao clicar, lance quantas acertou. Ela só fecha se bater a meta.</p>
+    ${cards(w.itens, editavel)}
+    <div class="acoes">
+      ${editavel ? `<button class="btn pri" id="concluir" ${tudo ? '' : 'disabled'}>${tudo ? 'Missão cumprida: abrir a próxima semana' : `Faltam ${w.itens.length - fw} tarefas para cumprir a semana`}</button>` : ''}
+      ${fechada(w.n) && w.n === at - 1 && !SEMANAS[at - 1].itens.some(t => E.feito[t.id]) ? '<button class="btn" id="reabrir">Reabrir esta semana</button>' : ''}
+      ${ver !== at ? '<button class="btn" id="irAtual">Ir para a semana atual</button>' : ''}
+      <button class="btn" data-rel="1">Relatório da semana para o mentor</button>
+    </div></div></div>`;
+  const s = document.querySelector('.trilho .sel'); if (s) s.scrollIntoView({block:'nearest', inline:'center'});
+}
+
+function hoje(){
+  const at = atualN(), w = SEMANAS[at - 1], se = E.sem[at] || {};
+  const rest = w.itens.filter(t => !E.feito[t.id]);
+  const diaN = Math.floor((Date.now() - (se.inicio || Date.now())) / DIA);
+  const prazo = w.dupla ? 14 : 7, diasRest = Math.max(1, prazo - diaN);
+  const feitasHoje = w.itens.filter(t => E.feito[t.id] >= hoje0());
+  const cota = Math.ceil((rest.length + feitasHoje.length) / diasRest);
+  const filas = ORDEM.map(s => rest.filter(t => t.s === s)), ord = [];
+  while (ord.length < rest.length) for (const f of filas) if (f.length) ord.push(f.shift());
+  const hojeL = ord.slice(0, Math.max(0, cota - feitasHoje.length));
+  const rv = revisoesHoje();
+  $('main').innerHTML = `
+    <div class="titulo"><div><h2>Plano de hoje</h2><p>Semana ${w.rot}: faltam ${rest.length} tarefas e ${diasRest} dia(s) para fechar no ritmo de ${prazo} dias. A meta de hoje divide o que falta pelos dias que restam.</p><div class="acoes" style="margin:12px 0 0"><button class="btn pri" data-foco="">Entrar no modo foco</button><a class="btn" href="#formulas">Fórmulas do dia (${vencidos('todas').length})</a></div></div>
+      <div class="resumo"><b>${feitasHoje.length}/${cota}</b><div class="prog"><i style="width:${Math.min(100, feitasHoje.length / Math.max(1, cota) * 100)}%"></i></div></div></div>
+    <div class="cols" style="margin-bottom:18px">
+      <div class="pn"><h3>Revisões espaçadas de hoje<small>1, 7 e 30 dias depois do nivelamento</small></h3>${rv.length ? `<ul class="lista">${rv.map(r => `<li><span class="x"><b style="color:${S[r.s].c}">${S[r.s].n}</b> · ${esc(r.tema)} <span class="lbl2">(revisão de ${r.d} dia${r.d > 1 ? 's' : ''}: resumo e 5 questões)</span></span><button class="btn" data-esp="${esc(r.k)}|#${r.i}">Revisei</button></li>`).join('')}</ul>` : '<p class="vazio">Nenhuma revisão vencida hoje. Elas aparecem 1, 7 e 30 dias depois de cada tema nivelado.</p>'}</div>
+      <div class="pn"><h3>Estudo de hoje</h3><div class="big">${hm(minHoje())}</div><p class="lbl2">de ${E.metaH}h de meta</p><div class="prog" style="margin:10px 0 14px"><i style="width:${Math.min(100, minHoje() / (E.metaH * 60) * 100)}%"></i></div><a class="btn" href="#estudo">${E.tm ? 'Ver o cronômetro' : 'Ligar o cronômetro'}</a></div>
+    </div>
+    ${hojeL.length ? `<div class="card" style="--cor:var(--gold)"><h3><i></i>Tarefas de hoje<small>${hojeL.length}</small></h3><ul>${hojeL.map(t => linhaTarefa(t, true, true)).join('')}</ul></div>` : `<div class="nota a">${rest.length ? 'Meta de hoje cumprida. Se ainda tiver gás, adiante a semana na aba Semana.' : 'Todas as tarefas da semana estão feitas. Feche a semana na aba Semana.'}</div>`}
+    <div style="margin-top:16px">${sonoPainel()}</div>${conquistasPainel()}`;
+}
+
+function erros(){
+  const fs = window._fe || 'todas';
+  const l = E.erros.filter(x => fs === 'todas' || x.s === fs).sort((a, b) => (a.ok - b.ok) || b.ts - a.ts);
+  const porM = {}, porMot = {};
+  E.erros.forEach(x => { porM[x.s] = (porM[x.s] || 0) + 1; porMot[x.mot] = (porMot[x.mot] || 0) + 1; });
+  const mx = Math.max(1, ...Object.values(porM)), mm = Math.max(1, ...Object.values(porMot));
+  $('main').innerHTML = `
+    <div class="titulo"><div><h2>Caderno de erros</h2><p>Todo erro entra aqui, pelo botão "Errei" de cada tarefa ou pelo botão ao lado. As semanas de revisão mostram os temas que mais aparecem.</p></div><button class="btn pri" data-errei="">Lançar erro</button></div>
+    <div class="cols" style="margin-bottom:16px">
+      <div class="pn"><h3>Por matéria</h3><div class="barras">${Object.keys(porM).length ? Object.entries(porM).sort((a, b) => b[1] - a[1]).map(([s, v]) => `<div class="r"><span>${S[s].n}</span><i style="width:${v / mx * 60}%;background:${S[s].c}"></i><b>${v}</b></div>`).join('') : '<p class="vazio">Sem erros lançados ainda.</p>'}</div></div>
+      <div class="pn"><h3>Por motivo</h3><div class="barras">${Object.keys(porMot).length ? Object.entries(porMot).sort((a, b) => b[1] - a[1]).map(([k, v]) => `<div class="r"><span>${esc(k)}</span><i style="width:${v / mm * 60}%;background:var(--gold)"></i><b>${v}</b></div>`).join('') : '<p class="vazio">Os motivos aparecem aqui.</p>'}</div></div>
+    </div>
+    <div class="pn"><div class="chips" style="margin-bottom:10px">${['todas', ...PROVA, 'red'].map(s => `<button class="chip ${fs === s ? 'g' : ''}" data-fe="${s}">${s === 'todas' ? 'Todas' : S[s].n}</button>`).join('')}</div>
+      ${l.length ? `<ul class="lista">${l.map(x => `<li style="${x.ok ? 'opacity:.55' : ''}"><span class="x"><b style="color:${S[x.s].c}">${S[x.s].n}</b> · ${esc(x.tema)}<br><span class="lbl2">${esc(x.mot)}${x.obs ? ' · ' + esc(x.obs) : ''} · ${dt(x.ts)}</span></span><button class="btn" data-ok="${x.id}">${x.ok ? 'Desfazer' : 'Refiz e acertei'}</button><button class="mini" data-delerro="${x.id}">Apagar</button></li>`).join('')}</ul>` : '<p class="vazio">Nada aqui.</p>'}</div>`;
+}
+function formErro(tid){
+  const t = tid ? POR_ID[tid] : null;
+  modal('Lançar erro', `<form class="f" data-form="erro" style="grid-template-columns:1fr">
+    <label>Matéria<select name="s">${PROVA.concat('red').map(s => `<option value="${s}" ${t && t.s === s ? 'selected' : ''}>${S[s].n}</option>`).join('')}</select></label>
+    <label>Tema<input name="tema" required value="${esc(t ? (t.tema || '') : '')}"></label>
+    <label>Motivo<select name="mot">${['Conceito','Conta','Atenção','Interpretação','Tempo','Chute'].map(m => `<option>${m}</option>`).join('')}</select></label>
+    <label>O que lembrar (opcional)<input name="obs" placeholder="Ex.: esqueci de trocar o sinal"></label>
+    <button class="btn pri">Lançar no caderno</button></form>`);
+}
+
+/* ---------- simulados ---------- */
+const MAXP = PROVA.reduce((s, k) => s + S[k].q * S[k].p, 0);
+const pontos = x => PROVA.reduce((s, k) => s + (+x.ac[k] || 0) * S[k].p, 0);
+const maxDe = x => PROVA.filter(k => x.ac[k] !== '' && x.ac[k] != null).reduce((s, k) => s + S[k].q * S[k].p, 0);
+function grafico(pts, ref, cor = '#e8b84a', refNome = 'corte'){
+  const W = 640, H = 220, p = 34;
+  if (!pts.length) return '<p class="vazio">O gráfico aparece com o primeiro lançamento.</p>';
+  const X = i => p + (pts.length === 1 ? (W - 2 * p) / 2 : i * (W - 2 * p) / (pts.length - 1)), Y = v => H - p - v / 100 * (H - 2 * p);
+  const grid = [0, 25, 50, 75, 100].map(v => `<line x1="${p}" x2="${W - 10}" y1="${Y(v)}" y2="${Y(v)}" stroke="#263326"/><text x="${p - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="#6d7a6a">${v}%</text>`).join('');
+  const r = ref ? `<line x1="${p}" x2="${W - 10}" y1="${Y(ref)}" y2="${Y(ref)}" stroke="#e0525f" stroke-dasharray="5 4"/><text x="${W - 12}" y="${Y(ref) - 6}" text-anchor="end" font-size="11" fill="#ff8f99">${refNome} ${ref}%</text>` : '';
+  const d = pts.map((v, i) => `${i ? 'L' : 'M'}${X(i).toFixed(1)} ${Y(v.y).toFixed(1)}`).join(' ');
+  return `<svg class="graf" viewBox="0 0 ${W} ${H}">${grid}${r}<path d="${d}" fill="none" stroke="${cor}" stroke-width="2.5"/>${pts.map((v, i) => `<circle cx="${X(i)}" cy="${Y(v.y)}" r="4" fill="${cor}"/><text x="${X(i)}" y="${H - 10}" text-anchor="middle" font-size="10.5" fill="#97a393">${esc(v.x)}</text>`).join('')}</svg>`;
+}
+const dd = t => new Date(t).toLocaleDateString('pt-BR', {day:'2-digit', month:'2-digit'});
+function simulados(){
+  const l = [...E.sims].sort((a, b) => a.ts - b.ts);
+  $('main').innerHTML = `
+    <div class="titulo"><div><h2>Simulados</h2><p>Lance os acertos por matéria. A nota usa os pesos da prova (acertos × peso). A redação fica na aba Redações.</p></div></div>
+    <div class="cols">
+      <div class="pn"><h3>Novo simulado</h3><form class="f" data-form="sim">
+        <label style="grid-column:1/-1">Nome<input name="nome" placeholder="Ex.: EsPCEx 2024 completa" required></label>
+        <label>Data<input type="date" name="data" value="${dkey(Date.now())}"></label>
+        ${PROVA.map(k => `<label>${S[k].n} (de ${S[k].q})<input type="number" name="${k}" min="0" max="${S[k].q}" placeholder="vazio = não fez"></label>`).join('')}
+        <button class="btn pri" style="grid-column:1/-1">Lançar simulado</button></form></div>
+      <div class="pn"><h3>Evolução<small>% dos pontos possíveis</small></h3>${grafico(l.map(x => ({x: dd(x.ts), y: Math.round(pontos(x) / Math.max(1, maxDe(x)) * 100)})), +E.corte || 0)}
+        <form class="f" data-form="corte" style="margin-top:12px"><label>Nota de corte de referência (%)<input type="number" name="corte" min="0" max="100" value="${esc(E.corte)}"></label><button class="btn">Salvar</button></form>
+        <p class="lbl2">Prova objetiva inteira: ${MAXP} pontos ponderados. Coloque a nota de corte do último concurso quando tiver o dado oficial.</p></div>
+    </div>
+    <div class="pn" style="margin-top:16px"><h3>Histórico</h3>${l.length ? `<ul class="lista">${l.slice().reverse().map(x => `<li><span class="x"><b>${esc(x.nome)}</b> · ${dt(x.ts)}<br><span class="lbl2">${PROVA.filter(k => x.ac[k] !== '').map(k => `${S[k].n} ${x.ac[k]}/${S[k].q}`).join(' · ')}</span></span><b class="c" style="font-size:24px">${pontos(x)} / ${maxDe(x)}</b><button class="mini" data-delsim="${x.id}">Apagar</button></li>`).join('')}</ul>` : '<p class="vazio">Nenhum simulado ainda.</p>'}</div>`;
+}
+
+/* ---------- horas de estudo ---------- */
+function estudo(){
+  const sem0 = hoje0() - ((new Date().getDay() + 6) % 7) * DIA;
+  const porM = {}; E.sess.filter(x => x.ts >= sem0).forEach(x => porM[x.s] = (porM[x.s] || 0) + x.min);
+  const mx = Math.max(1, ...Object.values(porM)), tot = Object.values(porM).reduce((a, b) => a + b, 0);
+  const dias = {}; E.sess.forEach(x => { const k = dkey(x.ts); dias[k] = (dias[k] || 0) + x.min; });
+  const ini = hoje0() - (19 * 7 + ((new Date().getDay() + 6) % 7)) * DIA;
+  let heat = ''; for (let t = ini; t <= hoje0(); t += DIA) { const m = dias[dkey(t)] || 0; heat += `<i title="${dt(t)}: ${hm(m)}" style="${m ? `background:rgba(232,184,74,${Math.min(1, .2 + m / (E.metaH * 60) * .8).toFixed(2)})` : ''}"></i>`; }
+  $('main').innerHTML = `
+    <div class="titulo"><div><h2>Horas líquidas de estudo</h2><p>Só conta o tempo com o cronômetro ligado. No modo 50/10 ele avisa com um bipe a cada 50 minutos para a pausa de 10.</p></div></div>
+    <div class="cols">
+      <div class="pn"><h3>Cronômetro</h3>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><select id="tmS" ${E.tm ? 'disabled' : ''} aria-label="Matéria">${PROVA.concat('red').map(s => `<option value="${s}" ${E.tm && E.tm.s === s ? 'selected' : ''}>${S[s].n}</option>`).join('')}</select>
+        <select id="tmM" ${E.tm ? 'disabled' : ''} aria-label="Modo"><option value="50">Modo 50/10</option><option value="0" ${E.tm && !E.tm.modo ? 'selected' : ''}>Livre</option></select></div>
+        <div class="relogio ${E.tm && E.tm.run ? 'on' : ''}" id="relogio">00:00:00</div>
+        <div class="acoes" style="justify-content:center;margin:0">${!E.tm ? '<button class="btn pri" id="tmIni">Começar</button>' : `<button class="btn pri" id="tmPausa">${E.tm.run ? 'Pausar' : 'Continuar'}</button><button class="btn" id="tmFim">Encerrar e salvar</button>`}</div></div>
+      <div class="pn"><h3>Esta semana<small>${hm(tot)} no total</small></h3><div class="barras">${Object.keys(porM).length ? Object.entries(porM).sort((a, b) => b[1] - a[1]).map(([s, v]) => `<div class="r"><span>${S[s].n}</span><i style="width:${v / mx * 60}%;background:${S[s].c}"></i><b>${hm(v)}</b></div>`).join('') : '<p class="vazio">Ligue o cronômetro para começar a contar.</p>'}</div>
+        <form class="f" data-form="metaH" style="margin-top:14px"><label>Meta diária (horas)<input type="number" name="h" min="1" max="16" value="${E.metaH}"></label><button class="btn">Salvar</button></form></div>
+    </div>
+    <div class="pn" style="margin-top:16px"><h3>Dias de serviço<small>últimas 20 semanas · quanto mais forte, mais perto da meta</small></h3><div class="heat">${heat}</div></div>
+    <div class="pn" style="margin-top:16px"><h3>Sono × rendimento<small>horas de estudo por noite dormida</small></h3>${sonoAnalise()}</div>
+    <div class="pn" style="margin-top:16px"><h3>Últimas sessões</h3>${E.sess.length ? `<ul class="lista">${E.sess.slice(-8).reverse().map(x => `<li><span class="x"><b style="color:${S[x.s].c}">${S[x.s].n}</b> · ${dth(x.ts)}</span><b>${hm(x.min)}</b><button class="mini" data-delsess="${x.ts}">Apagar</button></li>`).join('')}</ul>` : '<p class="vazio">Nenhuma sessão ainda.</p>'}</div>`;
+  tick();
+}
+let avisou = 0;
+function tick(){
+  const r = $('relogio'); if (!r) return;
+  if (!E.tm) { r.textContent = '00:00:00'; return; }
+  const ms = E.tm.acc + (E.tm.run ? Date.now() - E.tm.run : 0), s = Math.floor(ms / 1000);
+  r.textContent = [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(x => String(x).padStart(2, '0')).join(':');
+  if (E.tm.modo && E.tm.run) { const b = Math.floor(ms / 3e6); if (b > avisou) { avisou = b; bip(); toast('50 minutos. Pausa de 10, depois volte.'); notificar('Pausa de 10 minutos', 'Você completou 50 minutos de estudo.'); } }
+}
+setInterval(tick, 1000);
+function bip(){ try { const a = new AudioContext(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; o.connect(g); g.connect(a.destination); g.gain.setValueAtTime(.2, a.currentTime); g.gain.exponentialRampToValueAtTime(.001, a.currentTime + .8); o.start(); o.stop(a.currentTime + .8); } catch {} }
+
+/* ---------- preparo físico ---------- */
+const IND = [['corrida','Corrida 12 min','m',2450],['barra','Barra fixa','rep.',3],['flexao','Flexão no solo','rep.',21],['abd','Abdominal supra','rep.',30]];
+function fisico(){
+  const l = [...E.taf].sort((a, b) => a.ts - b.ts), melhor = k => Math.max(0, ...l.map(x => +x[k] || 0));
+  $('main').innerHTML = `
+    <div class="titulo"><div><h2>Preparo físico</h2><p>O exame físico elimina: quem não bate os índices está fora, com qualquer nota. Índices masculinos do último edital.</p></div></div>
+    <div class="taf">${IND.map(([k, n, u, m]) => { const b = melhor(k); return `<div><b>${b ? b.toLocaleString('pt-BR') : '–'}</b><span>${n} · melhor marca · índice ${m.toLocaleString('pt-BR')} ${u}</span><div class="prog" style="margin:8px 0 6px"><i style="width:${Math.min(100, b / m * 100)}%;background:${b >= m ? 'var(--verde)' : 'var(--gold)'}"></i></div><span style="color:${b >= m ? '#8fe0a1' : 'var(--mute)'}">${b >= m ? 'Apto' : b ? `faltam ${(m - b).toLocaleString('pt-BR')} ${u}` : 'sem marca ainda'}</span></div>`; }).join('')}</div>
+    <div class="cols" style="margin-top:16px">
+      <div class="pn"><h3>Lançar marcas</h3><form class="f" data-form="taf"><label>Data<input type="date" name="data" value="${dkey(Date.now())}"></label>${IND.map(([k, n, u]) => `<label>${n} (${u})<input type="number" name="${k}" min="0"></label>`).join('')}<button class="btn pri" style="grid-column:1/-1">Lançar</button></form></div>
+      <div class="pn"><h3>Corrida de 12 min<small>em % do índice</small></h3>${grafico(l.filter(x => x.corrida).map(x => ({x: dd(x.ts), y: Math.min(100, Math.round(x.corrida / 2450 * 100))})), 100, '#a3b35c', 'índice')}</div>
+    </div>
+    <div class="pn" style="margin-top:16px"><h3>Histórico</h3>${l.length ? `<ul class="lista">${l.slice().reverse().map(x => `<li><span class="x">${dt(x.ts)}</span><span class="lbl2">${IND.filter(([k]) => x[k] != null).map(([k, n, u]) => `${n}: ${x[k]} ${u}`).join(' · ')}</span><button class="mini" data-deltaf="${x.ts}">Apagar</button></li>`).join('')}</ul>` : '<p class="vazio">Nenhuma marca ainda.</p>'}</div>`;
+}
+
+/* ---------- redações ---------- */
+const CRIT = ['Tema','Introdução','Desenvolvimento','Conclusão','Gramática','Linguagem','Apresentação'];
+const media = x => Math.round(x.c.reduce((a, b) => a + (+b || 0), 0) / CRIT.length * 10) / 10;
+function redacoes(){
+  const l = [...E.reds].sort((a, b) => a.ts - b.ts);
+  const medC = CRIT.map((_, i) => l.length ? l.reduce((s, x) => s + (+x.c[i] || 0), 0) / l.length : 0);
+  const pior = l.length ? CRIT[medC.indexOf(Math.min(...medC))] : '';
+  $('main').innerHTML = `
+    <div class="titulo"><div><h2>Banco de redações</h2><p>Dissertação argumentativa de 25 a 30 linhas, em 3ª pessoa. Dê nota de 0 a 10 em cada critério, de preferência com a correção do professor.</p></div></div>
+    <div class="cols">
+      <div class="pn"><h3>Nova redação</h3><form class="f" data-form="red"><label style="grid-column:1/-1">Tema<input name="tema" required></label><label>Data<input type="date" name="data" value="${dkey(Date.now())}"></label>${CRIT.map((c, i) => `<label>${c}<input type="number" name="c${i}" min="0" max="10" step="0.5" required></label>`).join('')}<label style="grid-column:1/-1">Comentário<input name="obs"></label><button class="btn pri" style="grid-column:1/-1">Lançar</button></form></div>
+      <div class="pn"><h3>Evolução da média<small>${pior ? 'critério mais fraco: ' + pior : ''}</small></h3>${grafico(l.map(x => ({x: dd(x.ts), y: media(x) * 10})), 0, '#e0607e')}
+        <div class="barras" style="margin-top:10px">${l.length ? CRIT.map((c, i) => `<div class="r"><span>${c}</span><i style="width:${medC[i] * 6}%;background:${c === pior ? 'var(--red)' : '#e0607e'}"></i><b>${medC[i].toFixed(1)}</b></div>`).join('') : ''}</div></div>
+    </div>
+    <div class="pn" style="margin-top:16px"><h3>Todas</h3>${l.length ? `<ul class="lista">${l.slice().reverse().map(x => `<li><span class="x"><b>${esc(x.tema)}</b> · ${dt(x.ts)}${x.obs ? `<br><span class="lbl2">${esc(x.obs)}</span>` : ''}</span><b class="c" style="font-size:24px">${media(x).toFixed(1)}</b><button class="mini" data-delred="${x.ts}">Apagar</button></li>`).join('')}</ul>` : '<p class="vazio">Nenhuma redação lançada.</p>'}</div>`;
+}
+
+/* ---------- edital ---------- */
+function editalV(){
+  const cor = ['#263326','#5b6b58','#e8b84a','#ec8a3c','#e0525f'], nome = ['Não começado','Teoria vista','Nível 2 ou nível único batido','Nível 3 batido','Nível 4 batido'];
+  const linha = ([n, q, p]) => `<div class="r"><span>${n}</span><i style="width:${q ? q * 3 : 10}%;background:${q ? 'linear-gradient(90deg,#4f9a55,#e8b84a)' : '#e0607e'}"></i><b>${q ? q + ' questões' : 'discursiva'} · peso ${String(p).replace('.', ',')}</b></div>`;
+  const fases = [['Conteúdo', 1, ULT_CONT.fimS, '#4f9a55'], ['Revisão geral', ULT_CONT.fimS + 1, ULT_CONT.fimS + 4, '#e8b84a'], ['Aprofundamento', ULT_CONT.fimS + 5, TOTAL_SLOTS, '#e0525f']];
+  const fechaEd = fechada(ULT_CONT.n) ? E.sem[ULT_CONT.n].fim : quando(ULT_CONT.fimS);
+  const fimRev = quando(ULT_CONT.fimS + 4);
+  const prova = E.prova ? new Date(E.prova + 'T08:00').getTime() : 0;
+  $('main').innerHTML = `
+    <div class="titulo"><div><h2>Quando o edital fecha</h2><p>${ritmo().real ? 'Pelo ritmo real do Nunes até agora.' : 'No ritmo de 7 dias por semana, contando do início do plano. Quando ele fechar a primeira semana, a conta passa a usar o ritmo real.'}</p></div></div>
+    <div class="cols3">
+      <div class="pn"><div class="lbl2">Edital fechado (fim da semana ${ULT_CONT.fimS})</div><div class="big">${dt(fechaEd)}</div><p class="lbl2">São ${ULT_CONT.fimS} semanas: 24 de conteúdo e 3 revisões duplas.</p></div>
+      <div class="pn"><div class="lbl2">Revisão geral concluída (semana ${ULT_CONT.fimS + 4})</div><div class="big">${dt(fimRev)}</div><p class="lbl2">Depois disso, só aprofundamento e simulados.</p></div>
+      <div class="pn"><div class="lbl2">Prova (estimada)</div><div class="big">${prova ? dt(prova) : '–'}</div><p class="lbl2">${prova ? (prova > fimRev ? `Sobram ${Math.floor((prova - fimRev) / (7 * DIA))} semana(s) de aprofundamento antes da prova.` : 'Nesse ritmo a revisão geral não termina antes da prova: é preciso fechar semanas mais rápido.') : 'Ajuste a data em Ajustes.'}</p></div>
+    </div>
+    <div class="linhaTempo">${fases.map(([n, a, b, c]) => `<div style="flex:${b - a + 1};background:${c}">${n} · S${a} a S${b}</div>`).join('')}</div>
+    <p class="lbl2">As 3 últimas semanas de aprofundamento são extras: só entram se der tempo antes da prova.</p>
+
+    <div class="titulo" style="margin-top:30px"><div><h2>Mapa do edital</h2><p>Cada tema ganha a cor do nível mais alto que o Nunes já bateu nele.</p></div></div>
+    <div class="leg">${nome.map((n, i) => `<span><i style="background:${cor[i]}"></i>${n}</span>`).join('')}</div>
+    <div class="mapa">${['mat','por','fis','qui','ing','geo','his'].map(s => `<div class="pn"><h3 style="color:${S[s].c}">${S[s].n}</h3>${CONT[s].map(t => `<div class="t"><i style="background:${cor[nivelTema(s, t)]}"></i>${esc(t)}</div>`).join('')}</div>`).join('')}</div>
+
+    <div class="titulo" style="margin-top:30px"><div><h2>A escada de nivelamento</h2><p>Nivelar é acertar a fração pedida de questões do banco, naquele nível. Não bateu: refaz as listas e tenta de novo. Cada tema é nivelado uma vez por nível, nunca duas vezes no mesmo nível.</p></div></div>
+    <div class="cols3">
+      <div class="pn"><h3>Primeiro contato: nível 2</h3><p class="lbl2">Todo conteúdo novo começa no nível 2. Não existe nivelamento nível 1. Nas exatas, a partir da semana 6, o conteúdo de 5 semanas antes volta no nível 3. Exatas sempre em 4/5.</p></div>
+      <div class="pn"><h3>Linguagens e humanas: nível único</h3><p class="lbl2">Português, Inglês, Geografia e História usam banco de nível único, e a fração aperta: 4/5 (conteúdos 1 a 11), 7/8 (12 a 17) e 9/10 (18 a 24).</p></div>
+      <div class="pn"><h3>Revisões e reta final</h3><p class="lbl2">Revisões duplas: nível 3 nos conteúdos antigos e nível 2 nos recentes. Nível 4 só com o edital fechado, sempre junto de nível 3 e nível 2 de outros conteúdos. Nunca o mesmo conteúdo duas vezes na mesma semana.</p></div>
+    </div>
+
+    <div class="divisor"><svg viewBox="0 0 300 60" aria-hidden="true"><g fill="#3d4d3d">${FUZIL}</g></svg></div>
+    <div class="titulo"><div><h2>A prova</h2><p>VUNESP, 2 dias de 4h30, 88 questões objetivas e uma redação. Depois: inspeção de saúde, exame físico e avaliação psicológica.</p></div></div>
+    <div class="cols"><div class="pn"><h3>1º dia</h3><div class="barras">${[['Português',20,2],['Física',12,1.5],['Química',12,1],['Redação',0,1]].map(linha).join('')}</div></div>
+      <div class="pn"><h3>2º dia</h3><div class="barras">${[['Matemática',20,2],['Inglês',12,1.5],['Geografia',12,1],['História',12,1]].map(linha).join('')}</div></div></div>
+    <div class="titulo" style="margin-top:30px"><div><h2>O caminho</h2></div></div>
+    <div class="caminho"><div><b>EsPCEx · 1 ano</b><p>Campinas-SP. O ano básico do futuro oficial combatente.</p></div><div><b>AMAN · 4 anos</b><p>Academia Militar das Agulhas Negras, em Resende-RJ. No 2º ano o cadete escolhe a arma, o quadro ou o serviço.</p></div><div><b>Aspirante a Oficial</b><p>Sai da AMAN como oficial de carreira do Exército Brasileiro.</p></div></div>
+    <div class="armas">${['Infantaria','Cavalaria','Artilharia','Engenharia','Comunicações','Material Bélico','Intendência'].map(a => `<span>${a}</span>`).join('')}</div>`;
+}
+
+/* ---------- biblioteca e ajustes ---------- */
+function biblioteca(){
+  const lib = PDFS.filter(x => x.chave === 'lib'), tar = PDFS.filter(x => x.chave !== 'lib');
+  $('main').innerHTML = `
+    <div class="titulo"><div><h2>Biblioteca de PDFs</h2><p>Edital, provas anteriores, resumos e listas. Ficam guardados neste navegador.</p></div><label class="btn pri">Adicionar PDF<input type="file" accept="application/pdf" multiple id="upLib" hidden></label></div>
+    <div class="cols"><div class="pn"><h3>Biblioteca geral</h3>${lib.length ? `<ul class="lista">${lib.map(x => `<li><span class="x">${esc(x.nome)}</span><button class="btn" data-ver="${x.id}">Abrir</button><button class="mini" data-del="${x.id}">Remover</button></li>`).join('')}</ul>` : '<p class="vazio">Comece pelo edital e pelas provas anteriores da EsPCEx.</p>'}</div>
+      <div class="pn"><h3>Anexados às tarefas</h3>${tar.length ? `<ul class="lista">${tar.map(x => `<li><span class="x">${esc(x.nome)}<br><span class="lbl2">${esc(POR_ID[x.chave] ? POR_ID[x.chave].txt : '')}</span></span><button class="btn" data-ver="${x.id}">Abrir</button></li>`).join('')}</ul>` : '<p class="vazio">Use o botão PDF ao lado de cada tarefa.</p>'}</div></div>`;
+}
+function ajustes(){
+  $('main').innerHTML = `
+    <div class="titulo"><div><h2>Ajustes e backup</h2><p>O progresso fica salvo neste navegador. Para levar ao celular ou a outro computador, use o código de sincronização.</p></div></div>
+    <div class="cols">
+      <div class="pn"><h3>Prova e metas</h3><form class="f" data-form="ajustes"><label>Data da prova<input type="date" name="prova" value="${esc(E.prova)}"></label><label>Meta diária (horas)<input type="number" name="h" min="1" max="16" value="${E.metaH}"></label><button class="btn pri">Salvar</button></form>
+        <p class="lbl2">A data é uma estimativa (a prova costuma ser em setembro). Ajuste quando o edital sair.</p></div>
+      <div class="pn"><h3>Backup em arquivo</h3><p class="lbl2">Baixa um arquivo com todo o progresso, erros, simulados, horas, marcas físicas e redações. Os PDFs não vão junto.</p>
+        <div class="acoes"><button class="btn pri" id="bkp">Baixar backup</button><label class="btn">Restaurar arquivo<input type="file" accept="application/json" id="rest" hidden></label></div></div>
+    </div>
+    <div class="pn" style="margin-top:16px"><h3>Sincronizar PC e celular</h3><p class="lbl2">1. Gere o código aqui e mande para você mesmo (WhatsApp ou e-mail). 2. No outro aparelho, abra o planner, cole o código abaixo e clique em Carregar. O progresso de lá é substituído.</p>
+      <div class="acoes"><button class="btn pri" id="gerar">Gerar código</button><button class="btn" id="copiar">Copiar código</button></div>
+      <textarea id="codigo" aria-label="Código de sincronização" placeholder="O código aparece aqui. Para carregar, cole o código recebido e clique em Carregar."></textarea>
+      <div class="acoes"><button class="btn" id="carregar">Carregar código colado</button></div></div>${ajustesExtras()}`;
+}
+
+/* =============================== modo prova =============================== */
+const MODOS_PROVA = {
+  d1: {nome:'1º dia completo', mats:[['por',20],['fis',12],['qui',12]], min:270},
+  d2: {nome:'2º dia completo', mats:[['mat',20],['ing',12],['geo',12],['his',12]], min:270},
+  m1: {nome:'Mini: Português e Química', mats:[['por',20],['qui',12]], min:120},
+  m2: {nome:'Mini: Matemática e Física', mats:[['mat',20],['fis',12]], min:120}
+};
+const LETRAS = ['A','B','C','D','E'];
+const restaProva = () => E.prov ? E.prov.ini + E.prov.min * 60000 - Date.now() : 0;
+const relogioTxt = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(x => String(x).padStart(2, '0')).join(':'); };
+function provaV(){
+  if (!E.prov) {
+    $('main').innerHTML = `
+      <div class="titulo"><div><h2>Modo prova</h2><p>Simula o dia da prova: relógio de 4h30 correndo, folha de respostas na tela e correção pelo gabarito. A nota entra sozinha na aba Simulados, com os pesos da EsPCEx. Funciona no celular: deixe o caderno de questões impresso ou em PDF e marque aqui.</p></div></div>
+      <form class="f" data-form="pnome" style="max-width:520px;margin-bottom:16px;grid-template-columns:1fr"><label>Nome da prova (ex.: EsPCEx 2024)<input name="nome" id="pnome" placeholder="Simulado"></label></form>
+      <div class="cols">${Object.entries(MODOS_PROVA).map(([k, m]) => `<div class="pn"><h3>${m.nome}<small>${hm(m.min)}</small></h3><p class="lbl2">${m.mats.map(([s, q]) => `${S[s].n} ${q}`).join(' · ')} questões${k === 'd1' ? ' · a redação vai na aba Redações' : ''}</p><button class="btn pri" data-pini="${k}">Começar agora</button></div>`).join('')}</div>`;
+    return;
+  }
+  const P = E.prov, total = P.mats.reduce((a, [, q]) => a + q, 0), marc = P.mats.reduce((a, [s]) => a + P.resp[s].filter(Boolean).length, 0);
+  if (P.fase === 'gab') {
+    $('main').innerHTML = `
+      <div class="titulo"><div><h2>Correção · ${esc(P.nome)}</h2><p>Digite o gabarito oficial de cada matéria, na ordem, só as letras (ex.: ABDCE...). Questão anulada: use X, ela conta como acerto.</p></div></div>
+      <form class="f" data-form="gab" style="grid-template-columns:1fr">${P.mats.map(([s, q]) => `<label>${S[s].n} (${q} letras)<input name="${s}" required pattern="[A-Ea-eXx]{${q}}" maxlength="${q}" autocapitalize="characters" autocomplete="off" spellcheck="false" style="font-family:monospace;letter-spacing:.2em"></label>`).join('')}
+      <button class="btn pri">Corrigir e lançar no simulado</button></form>
+      <div class="acoes"><button class="btn" id="pvolta">Voltar para a folha de respostas</button></div>`;
+    return;
+  }
+  $('main').innerHTML = `
+    <div class="prova-topo"><div><b class="c" id="provaRel">${relogioTxt(restaProva())}</b><span>${esc(P.nome)} · ${marc}/${total} marcadas</span></div><button class="btn pri" id="pentrega">Entregar</button></div>
+    ${P.mats.map(([s, q]) => `<div class="pn folha" style="--cor:${S[s].c}"><h3 style="color:${S[s].c}">${S[s].n}<small>${P.resp[s].filter(Boolean).length}/${q}</small></h3>
+      ${Array.from({length: q}, (_, i) => `<div class="q"><span>${String(i + 1).padStart(2, '0')}</span>${LETRAS.map(L => `<button class="alt ${P.resp[s][i] === L ? 'on' : ''}" data-q="${s}|${i}|${L}" aria-label="Questão ${i + 1} letra ${L}">${L}</button>`).join('')}</div>`).join('')}</div>`).join('')}
+    <div class="acoes"><button class="btn" id="pdesiste">Desistir desta prova</button></div>`;
+}
+function corrigir(v){
+  const P = E.prov, ac = Object.fromEntries(PROVA.map(k => [k, ''])), det = [];
+  for (const [s, q] of P.mats) {
+    const g = String(v[s] || '').toUpperCase(); let n = 0;
+    for (let i = 0; i < q; i++) if (g[i] === 'X' || (g[i] && P.resp[s][i] === g[i])) n++;
+    ac[s] = n; det.push(`${S[s].n} ${n}/${q}`);
+  }
+  E.sims.push({id: Date.now().toString(36), ts: Date.now(), nome: P.nome, ac});
+  E.prov = null; salvar(); aba = 'simulados'; location.hash = 'simulados'; render();
+  modal('Prova corrigida', `<p>${det.join(' · ')}</p><p class="lbl2">Lançado na aba Simulados. Agora lance cada erro no caderno de erros e refaça as questões.</p>`);
+}
+
+/* =============================== fórmulas (cartões com repetição espaçada) =============================== */
+const FORMULAS = [
+  ['mat','Termo geral da PA','aₙ = a₁ + (n − 1)·r'],['mat','Soma dos n termos da PA','Sₙ = (a₁ + aₙ)·n / 2'],['mat','Termo geral da PG','aₙ = a₁·qⁿ⁻¹'],['mat','Soma da PG infinita (|q| < 1)','S = a₁ / (1 − q)'],
+  ['mat','Vértice da parábola y = ax² + bx + c','xᵥ = −b / 2a  e  yᵥ = −Δ / 4a'],['mat','Mudança de base do logaritmo','logₐ b = log꜀ b / log꜀ a'],['mat','Lei dos cossenos','a² = b² + c² − 2bc·cos A'],['mat','Lei dos senos','a / sen A = b / sen B = c / sen C = 2R'],
+  ['mat','Relação fundamental da trigonometria','sen²x + cos²x = 1'],['mat','sen(a + b)','sen a·cos b + sen b·cos a'],['mat','cos(a + b)','cos a·cos b − sen a·sen b'],['mat','Combinação C(n, p)','n! / [p!·(n − p)!]'],['mat','Arranjo A(n, p)','n! / (n − p)!'],
+  ['mat','Termo geral do binômio (a + b)ⁿ','Tₚ₊₁ = C(n, p)·aⁿ⁻ᵖ·bᵖ'],['mat','Área do triângulo com dois lados e o ângulo entre eles','A = a·b·sen C / 2'],['mat','Volume do cone','V = π·r²·h / 3'],['mat','Volume da esfera','V = 4·π·r³ / 3'],
+  ['mat','Distância do ponto (x₀, y₀) à reta ax + by + c = 0','d = |ax₀ + by₀ + c| / √(a² + b²)'],['mat','Módulo de z = a + bi','|z| = √(a² + b²)'],['mat','Fórmula de De Moivre','zⁿ = |z|ⁿ·(cos nθ + i·sen nθ)'],
+  ['fis','Função horária do MRUV','S = S₀ + v₀·t + a·t² / 2'],['fis','Equação de Torricelli','v² = v₀² + 2·a·ΔS'],['fis','2ª lei de Newton','F resultante = m·a'],['fis','Resultante centrípeta','F꜀ = m·v² / R'],['fis','Energia cinética','E꜀ = m·v² / 2'],
+  ['fis','Energia potencial elástica','Eₑ = k·x² / 2'],['fis','Teorema do impulso','I = F·Δt = ΔQ'],['fis','Empuxo','E = ρ(líquido)·V(submerso)·g'],['fis','Pressão hidrostática (Stevin)','p = p₀ + ρ·g·h'],['fis','Calor sensível','Q = m·c·Δθ'],
+  ['fis','Equação de Clapeyron','p·V = n·R·T'],['fis','1ª lei da termodinâmica','Q = τ + ΔU'],['fis','Equação de Gauss (espelhos e lentes)','1/f = 1/p + 1/p′'],['fis','Lei de Snell','n₁·sen θ₁ = n₂·sen θ₂'],['fis','Equação fundamental da ondulatória','v = λ·f'],
+  ['fis','Lei de Coulomb','F = k·|Q·q| / d²'],['fis','1ª lei de Ohm','U = R·i'],['fis','Potência elétrica','P = U·i = R·i² = U² / R'],['fis','Período do pêndulo simples','T = 2π·√(L / g)'],['fis','Equação do gerador','U = ε − r·i'],
+  ['qui','Número de mols','n = m / M'],['qui','Concentração em mol/L','C = n / V'],['qui','Diluição','C₁·V₁ = C₂·V₂'],['qui','pH e pOH a 25 °C','pH = −log[H⁺]  e  pH + pOH = 14'],['qui','Constante de equilíbrio de aA + bB ⇌ cC + dD','K꜀ = [C]ᶜ·[D]ᵈ / ([A]ᵃ·[B]ᵇ)'],
+  ['qui','Lei de Hess','ΔH total = soma dos ΔH das etapas'],['qui','Meia-vida','m = m₀ / 2ⁿ, com n = tempo / meia-vida'],['qui','Diferença de potencial da pilha','ΔE° = E°red(cátodo) − E°red(ânodo)'],['qui','Carga na eletrólise','Q = i·t  e  1 mol de elétrons = 96.500 C'],['qui','Constante R dos gases','R = 0,082 atm·L/(mol·K) = 8,31 J/(mol·K)']
+].map(([s, f, v], i) => ({id:'f' + i, s, f, v}));
+const CAIXAS = [0, 1, 3, 7, 15];
+const todosCartoes = () => FORMULAS.concat(E.fcUser || []);
+const vencidos = fs => todosCartoes().filter(c => (fs === 'todas' || c.s === fs) && (!E.fc[c.id] || E.fc[c.id].due <= Date.now()));
+let fcVirado = false;
+function formulasV(){
+  const fs = window._ff || 'todas', v = vencidos(fs), c = v[0];
+  const dom = todosCartoes().filter(x => E.fc[x.id] && E.fc[x.id].b >= 3).length;
+  $('main').innerHTML = `
+    <div class="titulo"><div><h2>Fórmulas</h2><p>Cartões das fórmulas que mais caem em exatas. Acertou, o cartão volta em 1, 3, 7 e 15 dias. Errou, volta hoje. Leva 5 minutos por dia e cabe na fila do ônibus.</p></div>
+      <div class="resumo"><b>${dom}/${todosCartoes().length}</b><span class="lbl2">dominadas</span></div></div>
+    <div class="chips" style="margin-bottom:14px">${['todas','mat','fis','qui'].map(s => `<button class="chip ${fs === s ? 'g' : ''}" data-ff="${s}">${s === 'todas' ? 'Todas' : S[s].n}</button>`).join('')}<span class="chip">${v.length} para hoje</span></div>
+    ${c ? `<button class="cartao ${fcVirado ? 'virado' : ''}" id="cartao" style="--cor:${S[c.s].c}"><span class="lbl2">${S[c.s].n}</span><b>${esc(c.f)}</b>${fcVirado ? `<em>${esc(c.v)}</em>` : '<span class="lbl2">Toque para ver a resposta</span>'}</button>
+      ${fcVirado ? `<div class="acoes" style="justify-content:center"><button class="btn" data-fcr="0|${c.id}">Errei</button><button class="btn pri" data-fcr="1|${c.id}">Acertei</button></div>` : ''}`
+      : '<div class="nota a">Nenhum cartão vencido agora. Volte amanhã ou escolha outra matéria.</div>'}
+    <div class="pn" style="margin-top:20px"><h3>Criar cartão</h3><form class="f" data-form="fc"><label>Matéria<select name="s">${PROVA.map(s => `<option value="${s}">${S[s].n}</option>`).join('')}</select></label><label style="grid-column:span 2">Pergunta<input name="f" required></label><label style="grid-column:span 2">Resposta<input name="v" required></label><button class="btn pri">Criar</button></form></div>`;
+}
+
+/* =============================== sono e humor =============================== */
+const diaHoje = () => E.diario[dkey(Date.now())] || {};
+function sonoPainel(){
+  const d = diaHoje();
+  return `<div class="pn"><h3>Como você está hoje?</h3><form class="f" data-form="diario" style="grid-template-columns:1fr 1fr auto"><label>Horas de sono<input type="number" name="sono" min="0" max="14" step="0.5" value="${d.sono ?? ''}" required></label>
+    <label>Disposição<select name="humor">${['1 · péssima','2 · ruim','3 · normal','4 · boa','5 · ótima'].map((t, i) => `<option value="${i + 1}" ${d.humor === i + 1 ? 'selected' : ''}>${t}</option>`).join('')}</select></label><button class="btn">Salvar</button></form>
+    <p class="lbl2">Com alguns dias registrados, a aba Horas de estudo mostra quanto o sono mexe no rendimento.</p></div>`;
+}
+function sonoAnalise(){
+  const dias = {}; E.sess.forEach(x => { const k = dkey(x.ts); dias[k] = (dias[k] || 0) + x.min; });
+  const reg = Object.entries(E.diario).filter(([, v]) => v.sono != null);
+  if (reg.length < 5) return `<p class="vazio">Registre o sono em pelo menos 5 dias (aba Hoje) para ver a comparação. Registrados: ${reg.length}.</p>`;
+  const g = f => { const l = reg.filter(([, v]) => f(v.sono)).map(([k]) => dias[k] || 0); return l.length ? [l.reduce((a, b) => a + b, 0) / l.length, l.length] : [0, 0]; };
+  const [p, np] = g(h => h < 7), [b, nb] = g(h => h >= 7), mx = Math.max(p, b, 1);
+  return `<div class="barras"><div class="r"><span>Menos de 7h</span><i style="width:${p / mx * 60}%;background:var(--red)"></i><b>${hm(p)} de estudo em média (${np} dias)</b></div><div class="r"><span>7h ou mais</span><i style="width:${b / mx * 60}%;background:var(--verde)"></i><b>${hm(b)} de estudo em média (${nb} dias)</b></div></div>
+    ${np && nb ? `<p class="lbl2">${b > p ? `Dormindo 7h ou mais, você estuda ${hm(b - p)} a mais por dia.` : 'Por enquanto o sono não mudou suas horas de estudo.'}</p>` : ''}`;
+}
+
+/* =============================== conquistas =============================== */
+function seqMeta(){
+  const dias = {}; E.sess.forEach(x => { const k = dkey(x.ts); dias[k] = (dias[k] || 0) + x.min; });
+  let n = 0, t = hoje0(); if ((dias[dkey(t)] || 0) < E.metaH * 60) t -= DIA;
+  while ((dias[dkey(t)] || 0) >= E.metaH * 60) { n++; t -= DIA; }
+  return n;
+}
+const nivFeitos = n => TODAS.filter(t => t.niv && E.feito[t.id] && (n == null || t.niv.n === n)).length;
+const horasTot = () => E.sess.reduce((a, x) => a + x.min, 0) / 60;
+const CONQ = [
+  ['sem1','Primeira missão','Cumpriu a primeira semana', () => slotsFeitos() >= 1],
+  ['seq7','Sete dias de serviço','7 dias seguidos batendo a meta de horas', () => seqMeta() >= 7],
+  ['seq30','Um mês sem faltar','30 dias seguidos batendo a meta', () => seqMeta() >= 30],
+  ['niv10','Nivelador','10 nivelamentos batidos', () => nivFeitos() >= 10],
+  ['niv100','Cem nivelamentos','100 nivelamentos batidos', () => nivFeitos() >= 100],
+  ['n3','Aprofundou','Primeiro nível 3 batido', () => nivFeitos(3) >= 1],
+  ['n4','Desafio aceito','Primeiro nível 4 batido', () => nivFeitos(4) >= 1],
+  ['rev1','Revisão dupla','Cumpriu a primeira revisão dupla', () => SEMANAS.some(w => w.tipo === 'revisao' && fechada(w.n))],
+  ['ed','Edital fechado','Terminou todo o conteúdo do edital', () => fechada(ULT_CONT.n)],
+  ['h100','100 horas','100 horas líquidas de estudo', () => horasTot() >= 100],
+  ['h500','500 horas','500 horas líquidas de estudo', () => horasTot() >= 500],
+  ['sim1','Primeira prova','Primeiro simulado lançado', () => E.sims.length >= 1],
+  ['sim10','Dez simulados','10 simulados lançados', () => E.sims.length >= 10],
+  ['err50','Aprende com o erro','50 erros refeitos e acertados', () => E.erros.filter(x => x.ok).length >= 50],
+  ['red10','Dez redações','10 redações lançadas', () => E.reds.length >= 10],
+  ['apto','Apto','Bateu todos os índices do exame físico', () => IND.every(([k, , , m]) => E.taf.some(x => (+x[k] || 0) >= m))],
+  ['fc','Fórmulas na ponta da língua','30 fórmulas dominadas', () => Object.values(E.fc).filter(x => x.b >= 3).length >= 30]
+];
+function checaConquistas(){
+  const novas = CONQ.filter(([k, , , f]) => !E.conq[k] && f());
+  if (!novas.length) return;
+  novas.forEach(([k]) => E.conq[k] = Date.now()); salvar();
+  toast(`Conquista: ${novas.map(x => x[1]).join(', ')}`); notificar('Conquista desbloqueada', novas.map(x => x[1]).join(', '));
+}
+const conquistasPainel = () => `<div class="pn" style="margin-top:16px"><h3>Conquistas<small>${Object.keys(E.conq).length} de ${CONQ.length} · sequência atual: ${seqMeta()} dia(s) batendo a meta</small></h3>
+  <div class="medalhas">${CONQ.map(([k, n, d]) => `<div class="${E.conq[k] ? 'on' : ''}" title="${esc(d)}"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M12 2h16l-4 12h-8z" fill="${E.conq[k] ? '#2f7a3a' : '#263326'}"/><circle cx="20" cy="25" r="12" fill="${E.conq[k] ? '#e8b84a' : '#1f2a1f'}" stroke="${E.conq[k] ? '#f6d27a' : '#33433a'}" stroke-width="2"/><path d="M20 18l2 4.3 4.7.5-3.5 3.1 1 4.6L20 28l-4.2 2.5 1-4.6-3.5-3.1 4.7-.5z" fill="${E.conq[k] ? '#7a5a10' : '#33433a'}"/></svg><b>${esc(n)}</b><span>${E.conq[k] ? dt(E.conq[k]) : esc(d)}</span></div>`).join('')}</div></div>`;
+
+/* =============================== modo foco =============================== */
+let focoId = null;
+function abrirFoco(id){
+  const at = atualN(), rest = SEMANAS[at - 1].itens.filter(t => !E.feito[t.id]);
+  const t = POR_ID[id] || rest[0]; if (!t) return toast('Nenhuma tarefa pendente nesta semana.');
+  focoId = t.id;
+  if (!E.tm && S[t.s].q) { E.tm = {s: t.s, modo: 50, acc: 0, run: Date.now()}; avisou = 0; salvar(); }
+  $('foco').hidden = false; document.body.style.overflow = 'hidden';
+  try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {}); } catch {}
+  pintaFoco();
+}
+function pintaFoco(){
+  const t = POR_ID[focoId]; if (!t || $('foco').hidden) return;
+  $('focoMat').textContent = S[t.s].n; $('focoMat').style.color = S[t.s].c;
+  $('focoTxt').textContent = t.txt;
+  $('focoPausa').textContent = E.tm && E.tm.run ? 'Pausar' : (E.tm ? 'Continuar' : 'Ligar cronômetro');
+}
+function fecharFoco(){ $('foco').hidden = true; document.body.style.overflow = ''; try { if (document.fullscreenElement) document.exitFullscreen(); } catch {} render(); }
+
+/* =============================== notificações e lembretes =============================== */
+let SWR = null;
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register('sw.js').then(r => SWR = r).catch(() => {});
+function notificar(titulo, corpo){
+  try {
+    if (!('Notification' in window) || Notification.permission !== 'granted') return;
+    if (SWR) SWR.showNotification(titulo, {body: corpo, icon: 'icone-192.png', badge: 'icone-192.png'});
+    else new Notification(titulo, {body: corpo});
+  } catch {}
+}
+function ics(){
+  const L = E.lemb, hh = x => x.replace(':', '') + '00';
+  const d0 = dkey(Date.now()).replace(/-/g, ''), stamp = new Date().toISOString().replace(/[-:]/g, '').slice(0, 15) + 'Z';
+  const ev = (uid, hora, titulo, desc, rrule) => ['BEGIN:VEVENT', `UID:${uid}-espcex-nunes`, `DTSTAMP:${stamp}`, `DTSTART:${d0}T${hh(hora)}`, 'DURATION:PT15M', `RRULE:${rrule}`, `SUMMARY:${titulo}`, `DESCRIPTION:${desc}`, 'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${titulo}`, 'TRIGGER:PT0M', 'END:VALARM', 'END:VEVENT'];
+  const linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Operacao EsPCEx//Planner Nunes//PT', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:Operação EsPCEx',
+    ...ev('inicio', L.ini, 'Operação EsPCEx: hora de estudar', 'Abra o planner na aba Hoje, ligue o cronômetro e cumpra a missão do dia.', 'FREQ=DAILY'),
+    ...ev('revisao', L.rev, 'Operação EsPCEx: revisões e fórmulas', 'Faça as revisões espaçadas de hoje, os cartões de fórmulas e registre o sono.', 'FREQ=DAILY'),
+    ...(L.dom ? ev('semana', L.domH, 'Operação EsPCEx: fechar a semana', 'Confira o que falta na semana, lance os simulados e gere o relatório para o mentor.', 'FREQ=WEEKLY;BYDAY=SU') : []),
+    'END:VCALENDAR'];
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([linhas.join('\r\n')], {type:'text/calendar'})); a.download = 'lembretes-operacao-espcex.ics'; a.click();
+}
+
+/* =============================== relatório para o mentor =============================== */
+function relatorio(){
+  const ini = Date.now() - 7 * DIA, at = atualN(), w = SEMANAS[at - 1];
+  const feitas = TODAS.filter(t => E.feito[t.id] >= ini);
+  const nivs = Object.entries(E.tent).flatMap(([id, l]) => l.filter(x => x.ts >= ini).map(x => ({t: POR_ID[id], ...x}))).filter(x => x.t);
+  const horas = {}; E.sess.filter(x => x.ts >= ini).forEach(x => horas[x.s] = (horas[x.s] || 0) + x.min);
+  const errs = E.erros.filter(x => x.ts >= ini), sims = E.sims.filter(x => x.ts >= ini), reds = E.reds.filter(x => x.ts >= ini);
+  const sono = Object.entries(E.diario).filter(([k, v]) => new Date(k + 'T12:00').getTime() >= ini && v.sono != null).map(([, v]) => v.sono);
+  const tot = Object.values(horas).reduce((a, b) => a + b, 0);
+  const tab = (cab, linhas) => linhas.length ? `<table><tr>${cab.map(c => `<th>${c}</th>`).join('')}</tr>${linhas.map(l => `<tr>${l.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>` : '<p class="v">Nada registrado no período.</p>';
+  const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relatório semanal · Nunes</title>
+    <style>body{font:14px/1.5 -apple-system,Segoe UI,Inter,sans-serif;color:#1d211c;max-width:820px;margin:0 auto;padding:28px}h1{font-size:24px;margin:0}h2{font-size:16px;margin:26px 0 8px;border-bottom:2px solid #1d211c;padding-bottom:4px}.sub{color:#5d665a;margin:4px 0 18px}
+    .k{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.k div{border:1px solid #cfd5c9;border-radius:8px;padding:10px}.k b{display:block;font-size:22px}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #e1e5dd;font-size:13px}th{background:#f1f3ee}.v{color:#7a8277}
+    .ok{color:#2f7a3a;font-weight:600}.no{color:#b3343f;font-weight:600}button{font:inherit;padding:10px 16px;border-radius:8px;border:0;background:#1d211c;color:#fff;margin-top:20px}@media print{button{display:none}body{padding:0}}</style></head><body>
+    <h1>Relatório semanal · Nunes · Operação EsPCEx</h1><p class="sub">De ${dt(ini)} a ${dt(Date.now())} · semana atual do plano: ${w.rot} (${esc(w.titulo)}) · ${w.itens.filter(t => E.feito[t.id]).length}/${w.itens.length} tarefas</p>
+    <div class="k"><div><b>${hm(tot)}</b>estudo líquido</div><div><b>${feitas.length}</b>tarefas cumpridas</div><div><b>${nivs.filter(x => x.a >= x.t.niv.a).length}/${nivs.length}</b>nivelamentos batidos</div><div><b>${sono.length ? (sono.reduce((a, b) => a + b, 0) / sono.length).toFixed(1).replace('.', ',') + 'h' : '–'}</b>sono médio</div></div>
+    <h2>Horas por matéria</h2>${tab(['Matéria','Horas'], Object.entries(horas).sort((a, b) => b[1] - a[1]).map(([s, m]) => [S[s].n, hm(m)]))}
+    <h2>Nivelamentos</h2>${tab(['Data','Nivelamento','Resultado'], nivs.map(x => [dt(x.ts), esc(x.t.txt), `<span class="${x.a >= x.t.niv.a ? 'ok' : 'no'}">${x.a}/${x.t.niv.t}${x.a >= x.t.niv.a ? ' · bateu' : ' · não bateu'}</span>`]))}
+    <h2>Simulados</h2>${tab(['Data','Prova','Acertos','Pontos'], sims.map(x => [dt(x.ts), esc(x.nome), PROVA.filter(k => x.ac[k] !== '').map(k => `${S[k].n} ${x.ac[k]}/${S[k].q}`).join(', '), `${pontos(x)}/${maxDe(x)}`]))}
+    <h2>Erros lançados (${errs.length})</h2>${tab(['Matéria','Tema','Motivo'], errs.map(x => [S[x.s].n, esc(x.tema), esc(x.mot)]))}
+    <h2>Redações</h2>${tab(['Data','Tema','Média'], reds.map(x => [dt(x.ts), esc(x.tema), media(x).toFixed(1).replace('.', ',')]))}
+    <h2>Preparo físico (melhores marcas)</h2>${tab(['Índice','Melhor marca','Meta'], IND.map(([k, n, u, m]) => { const b = Math.max(0, ...E.taf.map(x => +x[k] || 0)); return [n, b ? `${b} ${u}` : '–', `<span class="${b >= m ? 'ok' : 'no'}">${m} ${u}</span>`]; }))}
+    <button onclick="print()">Salvar em PDF ou imprimir</button></body></html>`;
+  const win = window.open('', '_blank');
+  if (!win) return toast('O navegador bloqueou a janela. Libere pop-ups e tente de novo.');
+  win.document.write(html); win.document.close();
+}
+
+/* =============================== ajustes extras (celular, lembretes) =============================== */
+function ajustesExtras(){
+  const L = E.lemb, inst = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  const perm = 'Notification' in window ? Notification.permission : 'indisponível';
+  return `
+    <div class="pn" style="margin-top:16px"><h3>Usar no iPhone<small>${inst ? 'instalado como app' : location.protocol === 'file:' ? 'aberto como arquivo' : 'aberto no navegador'}</small></h3>
+      <ol class="passos"><li>Abra o endereço do planner no <b>Safari</b> do iPhone.</li><li>Toque em <b>Compartilhar</b> (o quadrado com a seta) e depois em <b>Adicionar à Tela de Início</b>.</li><li>Abra pelo ícone novo: ele roda em tela cheia, como um app, e funciona sem internet.</li><li>Para trazer o progresso do PC, use o código de sincronização acima.</li></ol>
+      <p class="lbl2">Aberto como arquivo (sem endereço), o planner funciona, mas não instala como app nem manda notificação.</p></div>
+    <div class="cols" style="margin-top:16px">
+      <div class="pn"><h3>Lembretes no calendário<small>funciona em qualquer celular</small></h3><p class="lbl2">Gera um arquivo de calendário com alarmes diários. No iPhone, abra o arquivo e toque em <b>Adicionar todos</b>: os avisos chegam pelo Calendário, mesmo com o planner fechado.</p>
+        <form class="f" data-form="lemb"><label>Começar a estudar<input type="time" name="ini" value="${L.ini}"></label><label>Revisões e fórmulas<input type="time" name="rev" value="${L.rev}"></label><label>Fechar a semana (domingo)<input type="time" name="domH" value="${L.domH}"></label><label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" name="dom" ${L.dom ? 'checked' : ''} style="min-height:auto"> Lembrete de domingo</label><button class="btn pri" style="grid-column:1/-1">Baixar lembretes</button></form></div>
+      <div class="pn"><h3>Notificações do app<small>permissão: ${perm === 'granted' ? 'liberada' : perm === 'denied' ? 'bloqueada' : perm === 'default' ? 'não pedida' : perm}</small></h3><p class="lbl2">Avisam o fim de cada bloco de 50 minutos, o fim do tempo no modo prova e as conquistas. No iPhone só funcionam com o planner instalado na Tela de Início (iOS 16.4 ou mais novo).</p>
+        <div class="acoes"><button class="btn pri" id="notifOn">Ativar notificações</button><button class="btn" id="notifTeste">Testar</button></div></div>
+    </div>
+    <div class="pn" style="margin-top:16px"><h3>Relatório para o mentor</h3><p class="lbl2">Resumo dos últimos 7 dias: horas por matéria, nivelamentos, simulados, erros, redações, físico e sono. Abre numa página pronta para salvar em PDF e mandar no WhatsApp.</p><div class="acoes"><button class="btn pri" data-rel="1">Gerar relatório da semana</button></div></div>`;
+}
+
+/* =============================== eventos das funções novas =============================== */
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.pini) { const m = MODOS_PROVA[d.pini], nome = ($('pnome') && $('pnome').value.trim()) || m.nome; E.prov = {nome, mats: m.mats, min: m.min, ini: Date.now(), resp: Object.fromEntries(m.mats.map(([s, q]) => [s, Array(q).fill('')])), fase:'resp', avisou:0}; salvar(); render(); scrollTo({top: 0}); return; }
+  if (d.q) { const [s, i, L] = d.q.split('|'); E.prov.resp[s][+i] = E.prov.resp[s][+i] === L ? '' : L; salvar(); b.parentElement.querySelectorAll('.alt').forEach(x => x.classList.toggle('on', x === b && E.prov.resp[s][+i] === L)); const h = b.closest('.folha').querySelector('small'); if (h) h.textContent = `${E.prov.resp[s].filter(Boolean).length}/${E.prov.resp[s].length}`; return; }
+  if (d.ff) { window._ff = d.ff; fcVirado = false; return render(); }
+  if (d.fcr) { const [ok, id] = d.fcr.split('|'); const x = E.fc[id] || {b:0}; x.b = +ok ? Math.min(4, x.b + 1) : 0; x.due = Date.now() + (+ok ? CAIXAS[x.b] * DIA : 0) + (+ok ? 0 : 60000); E.fc[id] = x; fcVirado = false; salvar(); checaConquistas(); return render(); }
+  if (d.rel) return relatorio();
+  if (d.foco !== undefined) return abrirFoco(d.foco);
+  switch (b.id) {
+    case 'cartao': fcVirado = !fcVirado; return render();
+    case 'pentrega': { const P = E.prov, faltam = P.mats.reduce((a, [s]) => a + P.resp[s].filter(x => !x).length, 0); if (faltam && !confirm(`Ainda há ${faltam} questões em branco. Entregar assim?`)) return; P.fase = 'gab'; salvar(); return render(); }
+    case 'pvolta': E.prov.fase = 'resp'; salvar(); return render();
+    case 'pdesiste': if (confirm('Desistir desta prova? As marcações serão apagadas.')) { E.prov = null; salvar(); render(); } return;
+    case 'notifOn': if (!('Notification' in window)) return toast('Este navegador não tem notificações. No iPhone, instale o planner na Tela de Início.'); Notification.requestPermission().then(() => render()); return;
+    case 'notifTeste': notificar('Operação EsPCEx', 'Notificações funcionando. Selva!'); toast('Se as notificações estiverem liberadas, o aviso apareceu.'); return;
+    case 'focoSair': return fecharFoco();
+    case 'focoPausa': if (!E.tm) { const t = POR_ID[focoId]; E.tm = {s: S[t.s].q ? t.s : 'por', modo: 50, acc: 0, run: Date.now()}; avisou = 0; } else if (E.tm.run) { E.tm.acc += Date.now() - E.tm.run; E.tm.run = 0; } else E.tm.run = Date.now(); salvar(); return pintaFoco();
+    case 'focoFeito': { const t = POR_ID[focoId]; if (t.niv) { fecharFoco(); return janelaNivel(t.id); } marcar(t.id, true); const prox = SEMANAS[atualN() - 1].itens.find(x => !E.feito[x.id]); if (prox) { focoId = prox.id; pintaFoco(); toast('Feito. Próxima tarefa.'); } else fecharFoco(); return; }
+    case 'focoProx': { const l = SEMANAS[atualN() - 1].itens.filter(x => !E.feito[x.id]); const i = l.findIndex(x => x.id === focoId); focoId = l[(i + 1) % l.length].id; return pintaFoco(); }
+  }
+});
+document.addEventListener('submit', e => {
+  const f = e.target, v = Object.fromEntries(new FormData(f));
+  switch (f.dataset.form) {
+    case 'pnome': return;
+    case 'gab': return corrigir(v);
+    case 'fc': E.fcUser.push({id: 'u' + Date.now().toString(36), s: v.s, f: v.f.trim(), v: v.v.trim()}); salvar(); toast('Cartão criado.'); return render();
+    case 'diario': E.diario[dkey(Date.now())] = {sono: +v.sono, humor: +v.humor}; salvar(); toast('Registrado.'); return render();
+    case 'lemb': E.lemb = {ini: v.ini || '07:00', rev: v.rev || '19:00', domH: v.domH || '18:00', dom: !!v.dom}; salvar(); ics(); toast('Arquivo de lembretes baixado. Abra ele no celular.'); return;
+  }
+});
+setInterval(() => {
+  if (E.prov && E.prov.fase === 'resp') {
+    const r = restaProva(), el = $('provaRel'); if (el) { el.textContent = relogioTxt(r); el.classList.toggle('fim', r < 15 * 60000); }
+    if (r <= 0 && !E.prov.avisou) { E.prov.avisou = 1; salvar(); bip(); toast('Tempo de prova esgotado. Entregue e corrija.'); notificar('Tempo esgotado', 'Fim do tempo do modo prova.'); }
+  }
+  if (!$('foco').hidden && E.tm) { const ms = E.tm.acc + (E.tm.run ? Date.now() - E.tm.run : 0); $('focoRel').textContent = relogioTxt(ms); }
+}, 1000);
+
+/* =============================== modal =============================== */
+function modal(t, html, largo){ $('dlgT').textContent = t; $('dlgB').innerHTML = html; $('dlg').classList.toggle('largo', !!largo); if (!$('dlg').open) $('dlg').showModal(); }
+let urlAb = null;
+async function verPDF(id){
+  const x = await pegar(id); if (!x) return;
+  if (urlAb) URL.revokeObjectURL(urlAb); urlAb = URL.createObjectURL(x.blob);
+  modal(x.nome, `<iframe src="${urlAb}" title="${esc(x.nome)}"></iframe><p class="lbl2">Se não aparecer, <a href="${urlAb}" target="_blank" rel="noopener" style="color:var(--gold2)">abra em outra aba</a>.</p>`, true);
+}
+function janelaPDF(id){
+  const t = POR_ID[id], l = PDFS.filter(x => x.chave === id);
+  modal(t.txt, `<ul class="lista">${l.map(x => `<li><span class="x">${esc(x.nome)}</span><button class="btn" data-ver="${x.id}">Abrir</button><button class="mini" data-del="${x.id}" data-volta="${id}">Remover</button></li>`).join('') || '<li class="vazio">Nenhum PDF nesta tarefa.</li>'}</ul>
+    <label class="btn pri" style="margin-top:12px">Anexar PDF<input type="file" accept="application/pdf" multiple data-up="${id}" hidden></label>`);
+}
+function janelaNivel(id){
+  const t = POR_ID[id], tent = E.tent[id] || [];
+  modal('Nivelamento', `<p style="margin-top:0"><b>${esc(t.txt)}</b></p><p class="lbl2">Meta: acertar ${t.niv.a} de ${t.niv.t} ${t.niv.n ? 'no nível ' + t.niv.n : 'no banco de nível único'}.${tent.length ? ` Tentativas: ${tent.map(x => `${x.a}/${t.niv.t}`).join(', ')}.` : ''}</p>
+    <form class="f" data-form="niv" data-id="${id}" style="grid-template-columns:1fr auto"><label>Quantas acertou de ${t.niv.t}?<input type="number" name="a" min="0" max="${t.niv.t}" required autofocus></label><button class="btn pri">Lançar</button></form>
+    ${E.feito[id] ? `<div class="acoes"><button class="btn" data-desmarca="${id}">Desmarcar esta tarefa</button></div>` : ''}`);
+}
+
+/* =============================== ações =============================== */
+function marcar(id, on){
+  if (on) {
+    E.feito[id] = Date.now();
+    const t = POR_ID[id];
+    if (t.niv && t.cont && t.tema) { const k = `${t.s}|${t.tema}`; if (!E.esp[k]) E.esp[k] = {base: Date.now(), f:[0,0,0]}; }
+  } else delete E.feito[id];
+  salvar(); render();
+  const w = SEMANAS[atualN() - 1]; if (on && w.itens.every(t => E.feito[t.id])) toast('Todas as tarefas cumpridas. Feche a semana.');
+}
+document.addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.w) { ver = +d.w; render(); return; }
+  if (d.t) { const t = POR_ID[d.t]; return t.niv ? janelaNivel(d.t) : marcar(d.t, !E.feito[d.t]); }
+  if (d.desmarca) { $('dlg').close(); return marcar(d.desmarca, false); }
+  if (d.errei !== undefined) return formErro(d.errei);
+  if (d.p) return janelaPDF(d.p);
+  if (d.ver) return verPDF(d.ver);
+  if (d.del) { await apagar(d.del); if (d.volta) janelaPDF(d.volta); return; }
+  if (d.fe) { window._fe = d.fe; return render(); }
+  if (d.ok) { const x = E.erros.find(x => x.id === d.ok); if (x) x.ok = !x.ok; salvar(); return render(); }
+  if (d.delerro) { E.erros = E.erros.filter(x => x.id !== d.delerro); salvar(); return render(); }
+  if (d.delsim) { E.sims = E.sims.filter(x => x.id !== d.delsim); salvar(); return render(); }
+  if (d.delsess) { E.sess = E.sess.filter(x => x.ts !== +d.delsess); salvar(); return render(); }
+  if (d.deltaf) { E.taf = E.taf.filter(x => x.ts !== +d.deltaf); salvar(); return render(); }
+  if (d.delred) { E.reds = E.reds.filter(x => x.ts !== +d.delred); salvar(); return render(); }
+  if (d.esp) { const [k, i] = d.esp.split('|#'); if (E.esp[k]) E.esp[k].f[+i] = Date.now(); salvar(); toast('Revisão registrada.'); return render(); }
+  switch (b.id) {
+    case 'concluir': { const n = atualN(); E.sem[n] = Object.assign(E.sem[n] || {}, {fim: Date.now()}); const p = atualN(); if (p !== n && !E.sem[p]) E.sem[p] = {inicio: Date.now()}; salvar(); ver = p; render(); scrollTo({top: 0}); toast(`Semana ${SEMANAS[n - 1].rot} cumprida. Selva!`); return; }
+    case 'reabrir': { const n = atualN() - 1; delete E.sem[n].fim; delete E.sem[n + 1]; salvar(); ver = n; return render(); }
+    case 'irAtual': ver = atualN(); return render();
+    case 'dlgX': return $('dlg').close();
+    case 'tmIni': E.tm = {s: $('tmS').value, modo: +$('tmM').value, acc: 0, run: Date.now()}; avisou = 0; salvar(); return render();
+    case 'tmPausa': if (E.tm.run) { E.tm.acc += Date.now() - E.tm.run; E.tm.run = 0; } else E.tm.run = Date.now(); salvar(); return render();
+    case 'tmFim': { const min = timerMin(), s = E.tm.s; if (min >= 1) E.sess.push({ts: Date.now(), s, min}); E.tm = null; salvar(); toast(min >= 1 ? `${hm(min)} de ${S[s].n} salvos.` : 'Sessão curta demais, não foi salva.'); return render(); }
+    case 'bkp': { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(E)], {type:'application/json'})); a.download = `backup-operacao-espcex-${dkey(Date.now())}.json`; a.click(); return; }
+    case 'gerar': $('codigo').value = await codificar(); toast('Código gerado.'); return;
+    case 'copiar': { const v = $('codigo').value; if (!v) return toast('Gere o código primeiro.'); try { await navigator.clipboard.writeText(v); toast('Código copiado.'); } catch { $('codigo').select(); toast('Código selecionado: copie com Ctrl+C.'); } return; }
+    case 'carregar': try { const x = await decodificar($('codigo').value.trim()); if (!x.feito) throw 0; E = Object.assign(structuredClone(BASE), x); salvar(); ver = atualN(); render(); toast('Progresso carregado.'); } catch { toast('Esse código não é válido.'); } return;
+  }
+});
+async function codificar(){
+  const txt = JSON.stringify(E);
+  try { const buf = new Uint8Array(await new Response(new Blob([txt]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()); let bin = ''; buf.forEach(c => bin += String.fromCharCode(c)); return 'Z' + btoa(bin); }
+  catch { return 'J' + btoa(unescape(encodeURIComponent(txt))); }
+}
+async function decodificar(c){
+  if (c[0] === 'J') return JSON.parse(decodeURIComponent(escape(atob(c.slice(1)))));
+  const u = Uint8Array.from(atob(c.slice(1)), ch => ch.charCodeAt(0));
+  return JSON.parse(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+}
+document.addEventListener('submit', e => {
+  const f = e.target; if (!f.dataset.form) return; e.preventDefault();
+  const v = Object.fromEntries(new FormData(f));
+  const dia = v.data ? new Date(v.data + 'T12:00').getTime() : Date.now();
+  switch (f.dataset.form) {
+    case 'niv': {
+      const id = f.dataset.id, t = POR_ID[id], a = +v.a;
+      (E.tent[id] = E.tent[id] || []).push({a, ts: Date.now()});
+      $('dlg').close();
+      if (a >= t.niv.a) { marcar(id, true); toast(`Nivelado: ${a}/${t.niv.t}${t.niv.n ? ' no nível ' + t.niv.n : ''}.`); }
+      else { salvar(); render(); toast(`${a}/${t.niv.t}: ainda não. Lance o erro, refaça as listas e tente de novo.`); setTimeout(() => formErro(id), 500); }
+      return;
+    }
+    case 'erro': E.erros.push({id: Date.now().toString(36), ts: Date.now(), s: v.s, tema: v.tema.trim(), mot: v.mot, obs: v.obs.trim(), ok: false}); salvar(); $('dlg').close(); toast('Erro lançado no caderno.'); return render();
+    case 'sim': E.sims.push({id: Date.now().toString(36), ts: dia, nome: v.nome.trim(), ac: Object.fromEntries(PROVA.map(k => [k, v[k] === '' ? '' : Math.min(S[k].q, Math.max(0, +v[k]))]))}); salvar(); toast('Simulado lançado.'); return render();
+    case 'corte': E.corte = v.corte; salvar(); return render();
+    case 'metaH': E.metaH = Math.max(1, +v.h || 10); salvar(); return render();
+    case 'ajustes': E.prova = v.prova; E.metaH = Math.max(1, +v.h || 10); salvar(); toast('Ajustes salvos.'); return render();
+    case 'taf': { const x = {ts: dia}; IND.forEach(([k]) => { if (v[k] !== '') x[k] = +v[k]; }); E.taf.push(x); salvar(); toast('Marcas lançadas.'); return render(); }
+    case 'red': E.reds.push({ts: dia, tema: v.tema.trim(), obs: v.obs.trim(), c: CRIT.map((_, i) => +v['c' + i])}); salvar(); toast('Redação lançada.'); return render();
+  }
+});
+document.addEventListener('change', e => {
+  const i = e.target;
+  if (i.dataset.up) { guardar(i.dataset.up, i.files).then(() => janelaPDF(i.dataset.up)); return; }
+  if (i.id === 'upLib') { guardar('lib', i.files); i.value = ''; return; }
+  if (i.id === 'rest' && i.files[0]) { i.files[0].text().then(t => { try { const x = JSON.parse(t); if (!x.feito) throw 0; E = Object.assign(structuredClone(BASE), x); salvar(); ver = atualN(); render(); toast('Backup restaurado.'); } catch { toast('Esse arquivo não é um backup do planner.'); } }); i.value = ''; }
+});
+$('dlg').addEventListener('close', () => { if (urlAb) { URL.revokeObjectURL(urlAb); urlAb = null; } });
+addEventListener('keydown', e => {
+  if ($('dlg').open || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || aba !== 'semana') return;
+  if (e.key === 'ArrowRight' && ver < SEMANAS.length) { ver++; render(); }
+  if (e.key === 'ArrowLeft' && ver > 1) { ver--; render(); }
+});
+setInterval(() => { if (E.tm && E.tm.run && aba !== 'estudo' && !$('dlg').open) render(); }, 60000);
+
+paisagem(); curvas(); render();
+abrirDB().then(db => { DB = db; return lerPDFs(); }).then(l => { PDFS = l; render(); });
+}
+</script>
+</body>
+</html>
