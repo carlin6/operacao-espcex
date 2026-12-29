@@ -400,7 +400,38 @@ const ING = ['Nouns','Numbers','Articles','Pronouns','Possessives e Determiners'
 const FIS = ['Introdução, Vetores e MRU','MRUV, Queda Livre e Lançamento Vertical','Gráficos, Cinemática Vetorial e Lançamento Oblíquo','Movimento Circular (MCU)','Dinâmica: Leis de Newton','Dinâmica: atrito, plano inclinado e força centrípeta','Trabalho, Potência, Rendimento e Energia','Impulso, Quantidade de Movimento e Choques','Estática do ponto e do corpo extenso','Hidrostática','Gravitação e Leis de Kepler','Termometria e Dilatação','Calorimetria, Mudanças de Fase e Propagação do Calor','Gases Ideais, Termodinâmica e Máquinas Térmicas','Óptica: reflexão, espelhos planos e esféricos','Óptica: refração, lentes, olho humano e instrumentos','MHS e Ondas','Acústica e Efeito Doppler','Eletrostática: carga, eletrização e Lei de Coulomb','Campo, Potencial, Trabalho e Condutores em equilíbrio','Capacitores','Eletrodinâmica: corrente, resistores, associações e potência','Geradores, Receptores, Medidores e Leis de Kirchhoff','Magnetismo, Indução, Corrente Alternada, Transformadores e Ondas Eletromagnéticas'];
 const QUI = ['Matéria, Propriedades e Separação de Misturas','Modelos Atômicos, Atomística e Distribuição Eletrônica','Tabela Periódica e Propriedades Periódicas','Ligações Químicas','Geometria Molecular, Polaridade e Forças Intermoleculares','Nox e Funções Inorgânicas: ácidos e bases','Funções Inorgânicas: sais, óxidos e reações','Reações, Balanceamento e Oxirredução','Grandezas Químicas: mol, massa molar e Avogadro','Leis Ponderais, Leis Volumétricas e Estequiometria','Estudo dos Gases','Soluções: concentrações, diluição, mistura e titulação','Propriedades Coligativas','Termoquímica','Cinética Química','Equilíbrio Químico','Equilíbrio Iônico: pH, pOH, hidrólise, Kps e tampão','Eletroquímica: pilhas','Eletrólise e Leis de Faraday','Radioatividade','Orgânica: carbono, cadeias e hidrocarbonetos','Funções Orgânicas','Isomeria','Reações Orgânicas, Polímeros, Biomoléculas, Petróleo e Biocombustíveis'];
 const GEO = ['Cartografia, Coordenadas e Fusos','Geologia e Geomorfologia','Pedologia e Recursos Minerais','Hidrografia Mundial, Oceanos e Correntes','Climatologia: atmosfera, El Niño e aquecimento global','Painel Climato-Botânico e Domínios Naturais','Impactos Ambientais','População Mundial e Transição Demográfica','Urbanização Mundial e Indicadores Socioeconômicos','Agricultura Mundial, Estrutura Agrária e Fome','Industrialização, Revoluções Industriais e Energia','Globalização, Transportes, Blocos Econômicos e DIT','Geopolítica, Estado Nacional e Migrações','Brasil: posição, limites, fusos, fronteiras e ZEE',"Brasil: relevo (Aroldo, Ab'Saber e Ross) e climas",'Brasil: domínios morfoclimáticos, hidrografia e aquíferos','Brasil: formação territorial, industrialização e polos','Brasil: agropecuária, mineração e energia','Brasil: população, migrações, IDH e trabalho','Brasil: urbanização, metrópoles, RIDEs, regiões do IBGE e Mercosul'];
-const HIS = ['Idade Média: sociedade feudal e renascimento comercial','Formação dos Estados Nacionais e Antigo Regime','Expansão Marítima','Renascimento, Revolução Científica, Reforma e Contrarreforma','Colonização Europeia na América','Brasil: pré-colonial, 1ª fase da colonização e União Ibérica','Brasil: invasões holandesas, expansão territorial e revoltas nativistas','Revoluções Inglesas e Revolução Industrial','Iluminismo, Despotismo Esclarecido e Independência dos EUA','Brasil: mineração, Conjuração Mineira e Conjuração Baiana','Revolução Francesa, Napoleão e Congresso de Viena','Ideologias dos séculos XIX e XX','Brasil: Período Joanino, Independência e Primeiro Reinado','Brasil: Período Regencial e Segundo Reinado','Brasil: crise da Monarquia e Proclamação da República','Imperialismo e Primeira Guerra Mundial','Brasil: República Velha','Entreguerras e Segunda Guerra Mundial','Brasil: Era Vargas e a Segunda Guerra','Guerra Fria, Descolonização e Conflitos','Brasil: República de 1945 a 1964','Brasil: de 1964 a 1985','Brasil: Nova República (desde 1985)','Fim do século XX e início do XXI: queda do socialismo, Golfo, 11 de setembro e globalização'];
+/* História pelo curso do Arcanjo (Tropa do Arcanjo): História Geral (25 módulos, 142 aulas) e História do Brasil (15 módulos, 56 aulas).
+   Semana 1 já feita (Geral 1 e 2, Brasil 1 e 2). Da semana 2 em diante, 6 a 9 aulas por semana, as duas trilhas andando juntas no tempo.
+   Cada peça: [trilha G ou B, módulo, nome, aulas do módulo, primeira aula, última aula]. */
+const ARC = [
+  [['G',1,'Alta Idade Média',6],['G',2,'Baixa Idade Média',6],['B',1,'Grandes Navegações',4],['B',2,'Montagem da Colonização',7]],
+  [['G',3,'Estados Nacionais e Absolutismo',4],['G',4,'Mercantilismo e Guerra dos Cem Anos',4]],
+  [['G',5,'Renascimento Cultural',5],['B',3,'Expansão Territorial',3]],
+  [['G',6,'Reforma Protestante',6],['B',4,'Mineração',2]],
+  [['G',7,'Revoluções Inglesas',5],['B',5,'Revoltas Nativistas',2]],
+  [['G',8,'Revolução Industrial',4],['G',9,'Iluminismo',5]],
+  [['G',10,'América Espanhola',5],['G',11,'Independência dos EUA',4]],
+  [['G',12,'Revolução Francesa',6]],
+  [['B',6,'Revoltas Separatistas',2],['G',13,'Era Napoleônica',6]],
+  [['B',7,'Processos de Emancipação',3],['G',14,'Independência da América Espanhola',4]],
+  [['B',8,'Primeiro Reinado',3],['G',15,'EUA no Século XIX',4]],
+  [['B',9,'Período Regencial',3],['B',10,'Segundo Reinado',5]],
+  [['G',16,'Unificações Tardias',6]],
+  [['G',17,'Imperialismo',7]],
+  [['G',18,'Ideologias do Século XIX',8]],
+  [['G',19,'Primeira Guerra Mundial',5],['B',11,'Primeira República',5,1,3]],
+  [['B',11,'Primeira República',5,4,5],['G',20,'Revolução Russa',5]],
+  [['G',21,'Crise de 29',3],['B',12,'Era Vargas',4]],
+  [['G',22,'Nazifascismo',5],['G',23,'Segunda Guerra Mundial',9,1,3]],
+  [['G',23,'Segunda Guerra Mundial',9,4,9]],
+  [['B',13,'República Liberal',4],['G',24,'Guerra Fria',13,1,4]],
+  [['G',24,'Guerra Fria',13,5,11]],
+  [['G',24,'Guerra Fria',13,12,13],['G',25,'Descolonização',7]],
+  [['B',14,'Governo Militar',5],['B',15,'Nova República',4]]
+];
+const parteArc = ([t, m, n, tot, a = 1, b = tot]) => `${n}${t === 'B' ? ' (Brasil)' : ''}${a > 1 || b < tot ? `, aulas ${a} a ${b}` : ''}`;
+const aulaArc = ([t, m, n, tot, a = 1, b = tot]) => `${t === 'G' ? 'Geral' : 'Brasil'} módulo ${String(m).padStart(2, '0')}, ${n} (${a > 1 || b < tot ? `aulas ${a} a ${b}` : `${tot} aula${tot > 1 ? 's' : ''}`})`;
+const HIS = ARC.map(w => w.map(parteArc).join('; '));
 /* temas reais de cada matéria (sem as semanas de síntese de Matemática) */
 const CONT = {mat: MAT.filter(x => x[1] !== 'r').map(x => x[0]), por: POR, fis: FIS, qui: QUI, ing: ING, geo: GEO, his: HIS};
 const TEMA = {mat: MAT.map(x => x[1] === 'r' ? null : x[0]), por: POR, fis: FIS, qui: QUI, ing: ING, geo: GEO, his: HIS};
@@ -427,7 +458,7 @@ const temasBloco = (s, a, b) => { const r = []; for (let c = Math.max(0, a); c <
 /* nivelamento de um conjunto de conteúdos: com até 2 temas, cita os nomes; com mais, cita o intervalo de semanas */
 function nvFaixa(s, lv, a, b){
   const t = temasBloco(s, a, b); if (!t.length) return [];
-  const curto = x => x.split(/[:(]/)[0].trim();
+  const curto = x => x.split(/[:(;]/)[0].trim();
   return [nv(s, lv, t.length <= 3 ? juntar(t) : `de ${curto(t[0])} até ${curto(t[t.length - 1])} (${t.length} conteúdos)`, t)];
 }
 function topico(s, tema, c){
@@ -468,7 +499,7 @@ for (let c = 0; c < TOTAL; c++) {
   it.push(...topico('fis', FIS[c], c), ...aprofunda('fis', c), ...topico('qui', QUI[c], c), ...aprofunda('qui', c));
   it.push(...textos(), tk('ing', `Matéria: ${ING[c]} (teoria e questões)`, {tema: ING[c], cont:1}), nv('ing', niv('ing', c, 2), ING[c], [ING[c]], {cont:1}));
   if (GEO[c]) it.push(...topico('geo', GEO[c], c));
-  it.push(...topico('his', HIS[c], c));
+  it.push(tk('his', `Assistir no Arcanjo: ${juntar(ARC[c].map(aulaArc))}`, {tema:HIS[c], cont:1}), tk('his', `Fazer as questões de cada módulo da semana e corrigir: ${HIS[c]}`, {tema:HIS[c], cont:1}), nv('his', niv('his', c, 2), HIS[c], [HIS[c]], {cont:1}));
   if (c === 0) it.push(tk('red','Estudar a estrutura da dissertação argumentativa (25 a 30 linhas, 3ª pessoa)'));
   else if (c === 1) it.push(tk('red','Montar repertório: 10 citações, dados e fatos para usar em qualquer tema'), tk('red','Escrever a 1ª redação e lançar a nota no banco de redações'));
   else it.push(tk('red', f >= 3 ? 'Escrever 2 redações cronometradas e lançar as notas' : 'Escrever 1 redação cronometrada e lançar a nota'), tk('red','Reescrever o trecho que perdeu mais ponto'));
@@ -502,7 +533,7 @@ const AREAS = {
   por:['Morfologia','Sintaxe do período simples','Sintaxe do período composto','Concordância, regência, crase e pontuação','Semântica, estilística e interpretação','Literatura'],
   ing:['Interpretação de textos longos','Verb tenses','Modals, conditionals e passive','Vocabulário e false cognates','Pronouns, determiners e quantifiers','Linking words e word formation'],
   geo:['Cartografia e geografia física','Geografia humana e econômica mundial','Geopolítica e globalização','Brasil: espaço natural','Brasil: espaço econômico','Brasil: população e urbanização'],
-  his:['Idade Média ao Antigo Regime','Revoluções dos séculos XVII a XIX','Guerras mundiais e Guerra Fria','Brasil Colônia','Brasil Império','Brasil República']
+  his:['Idade Média, Estados Nacionais, Renascimento e Reforma','Revoluções Inglesas, Industrial, Iluminismo e Revolução Francesa','Napoleão, Américas e Europa no século XIX','Imperialismo, guerras mundiais, Guerra Fria e Descolonização','Brasil: navegações, colônia, mineração e revoltas','Brasil: emancipação, Império e República']
 };
 for (let g = 0; g < 2; g++) {
   const it = [];
