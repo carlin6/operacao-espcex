@@ -236,6 +236,37 @@ nav.baixo{display:none}
 }
 @media(display-mode:standalone){.hero{padding-top:env(safe-area-inset-top)}nav.abas{padding-top:env(safe-area-inset-top)}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* banco de provas e IA */
+.banco .anos{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.banco .anos a{font:700 16px/1 "Barlow Condensed",sans-serif;padding:9px 12px;border-radius:9px;border:1px solid var(--line2);color:var(--ink);text-decoration:none;min-width:58px;text-align:center}
+.banco .anos a:hover{border-color:var(--gold);color:var(--gold)}
+.banco .anos a.ok{background:#1b2e1d;border-color:#3f7a45;color:#8fe0a1}
+.banco .anos a.prox{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset}
+.banco a{color:var(--gold2)}
+a.mini{text-decoration:none;display:inline-flex;align-items:center}
+.ia{display:flex;flex-direction:column;gap:12px}
+.iaLog{min-height:300px;max-height:min(62vh,640px);overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--s1)}
+.msg{max-width:86%;padding:11px 14px;border-radius:14px;line-height:1.5;font-size:15px}
+.msg p{margin:0 0 8px}.msg p:last-of-type{margin-bottom:0}.msg ul{margin:4px 0 8px;padding-left:20px}
+.msg.u{align-self:flex-end;background:#2b3a22;border:1px solid #4a6338;white-space:pre-wrap}
+.msg.a{align-self:flex-start;background:var(--s3);border:1px solid var(--line2)}
+.msg.a .mini{margin-top:8px}
+.msg.pensa{display:flex;gap:5px;padding:14px 16px;align-items:center}.msg.pensa::after{content:attr(data-fila);margin-left:8px;font-size:13px;color:var(--mute)}.msg.pensa i{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pensa 1s infinite ease-in-out}
+.msg.pensa i:nth-child(2){animation-delay:.15s}.msg.pensa i:nth-child(3){animation-delay:.3s}
+@keyframes pensa{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.iaSug{display:flex;flex-wrap:wrap;gap:8px}.iaSug .chip{border:1px solid var(--line2);cursor:pointer;font-size:13px}
+.iaSug .chip:hover{color:var(--gold);border-color:var(--gold)}
+.iaBar{display:flex;gap:8px;align-items:stretch}
+.iaBar textarea{flex:1;resize:none;min-height:52px;padding:12px;border-radius:12px;border:1px solid var(--line2);background:var(--s1);color:var(--ink);font:15px Inter,sans-serif}
+.iaBar textarea:focus{outline:2px solid var(--gold);outline-offset:-1px}
+.iaMic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:64px;font-size:12px}
+.iaMic.on{background:var(--red);border-color:var(--red);color:#fff;animation:pulsa 1.2s infinite}
+@keyframes pulsa{50%{box-shadow:0 0 0 6px rgba(224,82,95,.25)}}
+#fabIA{position:fixed;right:18px;bottom:22px;z-index:8;display:flex;align-items:center;gap:6px;padding:12px 16px;border-radius:99px;background:var(--gold);color:#141a12;font:700 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.45)}
+#fabIA[hidden]{display:none}
+@media(max-width:720px){#fabIA{bottom:calc(84px + env(safe-area-inset-bottom));right:12px;padding:11px 14px}.msg{max-width:94%}.iaLog{max-height:52vh}.iaBar{flex-wrap:wrap}.iaBar textarea{flex-basis:100%;order:-1}.iaBar .btn{flex:1;min-height:46px}.iaMic{flex-direction:row}}
+@media(prefers-reduced-motion:reduce){.msg.pensa i,.iaMic.on{animation:none}}
 </style>
 </head>
 <body>
@@ -274,6 +305,7 @@ nav.baixo{display:none}
 <div id="foco" hidden role="dialog" aria-label="Modo foco"><span class="m" id="focoMat"></span><p id="focoTxt"></p><div class="rel" id="focoRel">00:00:00</div>
   <div class="acoes"><button class="btn pri" id="focoFeito">Concluí a tarefa</button><button class="btn" id="focoPausa">Pausar</button><button class="btn" id="focoProx">Outra tarefa</button><button class="btn" id="focoSair">Sair do foco</button></div></div>
 <nav class="baixo" aria-label="Atalhos" id="baixo"></nav>
+<a href="#ia" id="fabIA" aria-label="Tira-dúvidas com IA"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 10h8M8 13h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>IA</span></a>
 <dialog id="dlg"><div class="dh"><b id="dlgT"></b><button class="btn" id="dlgX">Fechar</button></div><div class="db" id="dlgB"></div></dialog>
 
 <script>
@@ -630,7 +662,7 @@ function nivelTema(s, tema){
 }
 
 /* =============================== abas =============================== */
-const ABAS = [['semana','Semana'],['hoje','Hoje'],['prova','Modo prova'],['formulas','Fórmulas'],['erros','Caderno de erros'],['simulados','Simulados'],['estudo','Horas de estudo'],['fisico','Preparo físico'],['redacoes','Redações'],['edital','Edital e prova'],['biblioteca','PDFs'],['ajustes','Ajustes e backup']];
+const ABAS = [['semana','Semana'],['hoje','Hoje'],['ia','Tira-dúvidas IA'],['prova','Modo prova'],['formulas','Fórmulas'],['erros','Caderno de erros'],['simulados','Simulados'],['estudo','Horas de estudo'],['fisico','Preparo físico'],['redacoes','Redações'],['edital','Edital e prova'],['biblioteca','PDFs'],['ajustes','Ajustes e backup']];
 let aba = ABAS.some(a => a[0] === location.hash.slice(1)) ? location.hash.slice(1) : 'semana';
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (ABAS.some(a => a[0] === h)) { aba = h; render(); } });
 
@@ -652,8 +684,9 @@ function render(){
     <div><b>${dcurta(fechaEd)}</b><span>${fechada(ULT_CONT.n) ? 'edital fechado' : 'previsão do fim do edital'}</span></div>`;
   const nErr = E.erros.filter(x => !x.ok).length, nRev = revisoesHoje().length;
   $('abas').innerHTML = ABAS.map(([k, n]) => `<a href="#${k}" class="${k === aba ? 'on' : ''}">${n}${k === 'erros' && nErr ? `<em>${nErr}</em>` : ''}${k === 'hoje' && nRev ? `<em>${nRev}</em>` : ''}</a>`).join('');
-  ({semana, hoje, prova: provaV, formulas: formulasV, erros, simulados, estudo, fisico, redacoes, edital: editalV, biblioteca, ajustes})[aba]();
+  ({semana, hoje, ia: iaV, prova: provaV, formulas: formulasV, erros, simulados, estudo, fisico, redacoes, edital: editalV, biblioteca, ajustes})[aba]();
   checaConquistas();
+  { const fb = $('fabIA'); if (fb) fb.hidden = aba === 'ia'; }
   const ic = {hoje:'<path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>', semana:'<rect x="4" y="5" width="16" height="15" rx="2" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 10h16M9 3v4M15 3v4" stroke="currentColor" stroke-width="2"/>', prova:'<path d="M7 3h10v18H7z" stroke="currentColor" stroke-width="2" fill="none"/><path d="M10 8h4M10 12h4M10 16h2" stroke="currentColor" stroke-width="2"/>', formulas:'<path d="M5 6h8l-5 6 5 6H5M15 9l4 6M19 9l-4 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>'};
   $('baixo').innerHTML = [['hoje','Hoje'],['semana','Semana']].map(([k, n]) => `<a href="#${k}" class="${aba === k ? 'on' : ''}"><svg viewBox="0 0 24 24">${ic[k]}</svg>${n}</a>`).join('')
     + '<button class="foco" data-foco=""><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="12" cy="12" r="3.5" fill="currentColor"/></svg>Foco</button>'
@@ -667,7 +700,7 @@ function linhaTarefa(t, editavel, comMateria){
   else if (tent.length) meta = `<span class="meta">Tentativas: ${tent.map(x => `${x.a}/${t.niv.t}`).join(', ')} · meta ${t.niv.a}/${t.niv.t}</span>`;
   return `<li class="tk"><button class="dot ${t.niv ? 'nv' : ''} ${on ? 'on' : ''}" data-t="${t.id}" ${editavel ? '' : 'disabled'} aria-pressed="${on}" aria-label="${esc(t.txt)}"></button>
     <div class="tx ${on ? 'f' : ''}">${comMateria ? `<b style="color:${S[t.s].c};font-size:13px">${S[t.s].n}</b> · ` : ''}<span class="lbl">${esc(t.txt)}</span>${t.niv ? `<em class="lv l${t.niv.n}">${t.niv.a}/${t.niv.t} · ${t.niv.n ? 'N' + t.niv.n : 'único'}</em>` : ''}${meta}</div>
-    <span class="acs">${t.tema || t.niv ? `<button class="mini" data-errei="${t.id}" title="Lançar erro no caderno">Errei</button>` : ''}<button class="mini ${np ? 'tem' : ''}" data-p="${t.id}" title="PDFs da tarefa">PDF${np ? ' ' + np : ''}</button></span></li>`;
+    <span class="acs">${provaLink(t)}${t.tema || t.niv ? `<button class="mini" data-errei="${t.id}" title="Lançar erro no caderno">Errei</button>` : ''}<button class="mini ${np ? 'tem' : ''}" data-p="${t.id}" title="PDFs da tarefa">PDF${np ? ' ' + np : ''}</button></span></li>`;
 }
 function cards(itens, editavel){
   return `<div class="grid">${ORDEM.map(s => [s, itens.filter(t => t.s === s)]).filter(([, l]) => l.length).map(([s, l]) => {
@@ -784,6 +817,7 @@ function simulados(){
   const l = [...E.sims].sort((a, b) => a.ts - b.ts);
   $('main').innerHTML = `
     <div class="titulo"><div><h2>Simulados</h2><p>Lance os acertos por matéria. A nota usa os pesos da prova (acertos × peso). A redação fica na aba Redações.</p></div></div>
+    ${bancoPainel()}<div style="height:16px"></div>
     <div class="cols">
       <div class="pn"><h3>Novo simulado</h3><form class="f" data-form="sim">
         <label style="grid-column:1/-1">Nome<input name="nome" placeholder="Ex.: EsPCEx 2024 completa" required></label>
@@ -906,6 +940,7 @@ function biblioteca(){
   const lib = PDFS.filter(x => x.chave === 'lib'), tar = PDFS.filter(x => x.chave !== 'lib');
   $('main').innerHTML = `
     <div class="titulo"><div><h2>Biblioteca de PDFs</h2><p>Edital, provas anteriores, resumos e listas. Ficam guardados neste navegador.</p></div><label class="btn pri">Adicionar PDF<input type="file" accept="application/pdf" multiple id="upLib" hidden></label></div>
+    ${bancoPainel()}<div style="height:16px"></div>
     <div class="cols"><div class="pn"><h3>Biblioteca geral</h3>${lib.length ? `<ul class="lista">${lib.map(x => `<li><span class="x">${esc(x.nome)}</span><button class="btn" data-ver="${x.id}">Abrir</button><button class="mini" data-del="${x.id}">Remover</button></li>`).join('')}</ul>` : '<p class="vazio">Comece pelo edital e pelas provas anteriores da EsPCEx.</p>'}</div>
       <div class="pn"><h3>Anexados às tarefas</h3>${tar.length ? `<ul class="lista">${tar.map(x => `<li><span class="x">${esc(x.nome)}<br><span class="lbl2">${esc(POR_ID[x.chave] ? POR_ID[x.chave].txt : '')}</span></span><button class="btn" data-ver="${x.id}">Abrir</button></li>`).join('')}</ul>` : '<p class="vazio">Use o botão PDF ao lado de cada tarefa.</p>'}</div></div>`;
 }
@@ -1288,7 +1323,199 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight' && ver < SEMANAS.length) { ver++; render(); }
   if (e.key === 'ArrowLeft' && ver > 1) { ver--; render(); }
 });
-setInterval(() => { if (E.tm && E.tm.run && aba !== 'estudo' && !$('dlg').open) render(); }, 60000);
+setInterval(() => { if (E.tm && E.tm.run && aba !== 'estudo' && aba !== 'ia' && !$('dlg').open) render(); }, 60000);
+
+/* =============================== banco de provas (Drive do Rugno) =============================== */
+const DRIVE = id => `https://drive.google.com/drive/folders/${id}`;
+const BANCO_RAIZ = '1gFSTQsygqwrvtrybL93bWLBBX-UMz2Ef', BANCO_ESPCEX = '1gxL4IyjorHaVAad8ew6jgmdIbxUK999A';
+const BANCO = {2026:'1GSf11mFmsvBS0dXZJhqpiy0GUR_62RK8',2025:'1Q_Ml45DlTRyf4ewooMa_sMsBswUAfI4v',2024:'1m9j3v67A-xN6qpSLsmgLsHiIxae3zybx',2023:'1_Tp1eLZm3TLEak0c6A12na2NQZPHp6Eq',2022:'1x3sGNR9pASkVKfn3e8OCKFZhSmp9i8eH',2021:'1RX95UX3nJrDKBtqjXnlxeykUm1vyOLBA',2020:'12pNGZVDC3q4GHLBUEVkE2wnedFp0-G9L',2019:'1Nw_jBtuCBWoxmk2z_QzFkjRXE9mK0VJx',2018:'1Jad509LiBHaGm7PE6La6XqAVJ_Xmi0lA',2017:'1c83jypOHMAJh9-R8QKqmLNC0JA8cQ8Yo',2016:'1t4_Rp90N7z8Lg7Bkruc92nUhKADUjiJU',2015:'1axVKBC4c9fIR4twuVSJkJufPHB2dxVYM',2014:'1CC5Tjs0yC1xCVm6le7_ISwk82yapfLGl',2013:'1wgSnAas9C6qnS-Gwy5nikLHf7F1Kdo9K',2012:'1-Jp7F3wg2QjYsNSMvhTK1YVLZkFr8X-K',2011:'1bG340ZPTu5Y1QtmDKZLK9NaqAd-9aUAt',2010:'1UFs7MV-7iVLEaLZfVtY2ZezU4DpXcqN-',2009:'1Wikkg4Unqafiw8ms_NIU_pfYbA2uEBrr',2008:'1ybUcRf2vpLgRW3RNPe9GVSXQQofj7y1U',2007:'1HoLiARFXva7dXqDkNpt0a9_Yh6bTqd6g',2006:'1bF2QQNz-6Yis4-w57vMHTMppyvyWeCD0',2005:'1U-tzG6cWvSIxf_6ogBWycileZRdFblNb',2004:'1hoolCHkFWrw9NuomvtMlua9zbPYrD4-u',2003:'1BSk_gxCXfaUpiy4F5IDO0hQt-1Oa1bno',2002:'1G-ufCtInKohMDNECmu3lgw-1_7xbbaRq',2001:'1_XZh5-3LyvGpVokzhjawy6ZbBe1aaVWX',2000:'1EOoyAGaCesw-Hv6zgwK9PDFlOvmg_uQk',1999:'1HxRiVQZlDMzxjAHkX9Tx9BKevkn9PdXU',1998:'12Bv6djzgBkWlX-kU4Eq-MiADrm5ZHgxE',1997:'1iJusWaRTGiwjAO0I1P38c4Q66LPJJGvT',1996:'16tAVPmlbOG0aX33aeor37sh8TEBsePm1'};
+const OUTRAS = [['AFA','1umldx719EfgLlkNztvZT1UHbgdWpRX_2'],['EEAr','1l7VkAH5DUDMC0nnHxkej1s4JtJHyG6Nx'],['EsSA','145x6LKKo4zsGKQbgh6zDXY-VEARFJd4m'],['Escola Naval','1zdzgaURQK_LnO_ndObZb-VTzbiSL_Rof'],['EFOMM','1IjtnrTfGvwaNHvpZsuyPKrMvIGOO3Yfs'],['EPCAr','15RmOSgmbLksEK20I71cT5argwBSB6rYX'],['Colégio Naval','1dt3jro5YUUFw_xjvzu_-fNoYEVFh9pCW'],['IME','1tiXkNX01Am8HZtLVOYqg43BMwbXP1ejU'],['ITA','1JKk-qLpgApJA7dkxRt5XHwsODj_wi581']];
+const ANOS = Object.keys(BANCO).map(Number).sort((a, b) => b - a);
+/* anos que o Nunes já lançou como simulado (pelo nome: "EsPCEx 2024") */
+const anosFeitos = () => new Set(E.sims.flatMap(x => (String(x.nome).match(/(19|20)\d{2}/g) || []).map(Number)).filter(a => BANCO[a]));
+const proximoAno = () => { const f = anosFeitos(); return ANOS.find(a => !f.has(a)); };
+function bancoPainel(){
+  const f = anosFeitos(), prox = proximoAno();
+  return `<div class="pn banco"><h3>Banco de provas da EsPCEx<small>Drive do Rugno · ${ANOS.length} provas, de ${ANOS[ANOS.length - 1]} a ${ANOS[0]}</small></h3>
+    <p class="lbl2">Toque no ano para abrir a pasta da prova no Google Drive. Faça no Modo prova, cronometrado, e lance os acertos aqui em Simulados com o ano no nome (ex.: EsPCEx ${prox || 2024}). O ano feito ganha o visto.</p>
+    <div class="anos">${ANOS.map(a => `<a href="${DRIVE(BANCO[a])}" target="_blank" rel="noopener" class="${f.has(a) ? 'ok' : ''} ${a === prox ? 'prox' : ''}">${a}${f.has(a) ? ' ✓' : ''}</a>`).join('')}</div>
+    <div class="acoes" style="margin-top:12px"><a class="btn pri" href="${DRIVE(BANCO_ESPCEX)}" target="_blank" rel="noopener">Abrir todas da EsPCEx</a><a class="btn" href="${DRIVE(BANCO_RAIZ)}" target="_blank" rel="noopener">Todos os concursos militares</a></div>
+    <p class="lbl2" style="margin-top:12px">Para treinar mais questões do mesmo estilo: ${OUTRAS.map(([n, id]) => `<a href="${DRIVE(id)}" target="_blank" rel="noopener">${n}</a>`).join(' · ')}</p></div>`;
+}
+function provaLink(t){
+  const m = t.txt.match(/EsPCEx \((\d{4})\)/);
+  if (m && BANCO[m[1]]) return `<a class="mini tem" href="${DRIVE(BANCO[m[1]])}" target="_blank" rel="noopener" title="Abrir a prova no Drive">Prova ${m[1]}</a>`;
+  if (/prova anterior|Simulado completo/i.test(t.txt)) return `<a class="mini tem" href="${DRIVE(BANCO_ESPCEX)}" target="_blank" rel="noopener" title="Banco de provas no Drive">Provas</a>`;
+  return '';
+}
+
+/* =============================== IA tira-dúvidas =============================== */
+let iaRasc = '', iaOcup = false, iaOuvindo = false, iaRec = null;
+if (!Array.isArray(E.chat)) E.chat = [];
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+function fechaMateria(s){
+  let ult = -1;
+  for (let c = 0; c < TOTAL; c++) if (TEMA[s][c]) ult = c;
+  const w = SEMANAS.find(x => x.tipo === 'conteudo' && x.c === ult);
+  if (!w) return null;
+  return {w, data: fechada(w.n) ? E.sem[w.n].fim : quando(w.fimS), feita: fechada(w.n)};
+}
+function contexto(){
+  const at = SEMANAS[atualN() - 1], r = ritmo(), cont = SEMANAS.filter(w => w.tipo === 'conteudo');
+  const fechaEd = fechada(ULT_CONT.n) ? E.sem[ULT_CONT.n].fim : quando(ULT_CONT.fimS), fimRev = quando(ULT_CONT.fimS + 4);
+  const prova = E.prova ? new Date(E.prova + 'T08:00').getTime() : 0;
+  const L = [];
+  L.push(`HOJE: ${new Date().toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long', year:'numeric'})}.`);
+  L.push(`PROVA: ${prova ? dt(prova) + ` (faltam ${Math.ceil((prova - Date.now()) / DIA)} dias; data estimada, ele pode ajustar em Ajustes)` : 'sem data'}.`);
+  L.push(`PLANO: ${SEMANAS.length} blocos = ${TOTAL_SLOTS} semanas. 24 semanas de conteúdo com 3 revisões duplas no meio (após o conteúdo 6, 12 e 18), depois 2 revisões gerais duplas (edital fechado) e 6 semanas de aprofundamento (as 3 últimas só se der tempo).`);
+  L.push(`AGORA: semana ${at.rot} de ${TOTAL_SLOTS} (${at.titulo}, ${at.sub}). Semanas fechadas: ${slotsFeitos()}. Conteúdos fechados: ${cont.filter(w => fechada(w.n)).length} de 24.`);
+  L.push(`RITMO: ${r.real ? `real, ${(1 / r.porDia).toFixed(1)} dias por semana do plano` : 'ainda sem semana fechada, conta com 7 dias por semana'} (início do plano em ${dt(r.ini)}).`);
+  L.push(`PREVISÕES (pelo ritmo): edital fechado em ${dt(fechaEd)} (fim da semana ${ULT_CONT.fimS}); revisão geral concluída em ${dt(fimRev)}; ${prova ? (prova > fimRev ? `sobram ${Math.floor((prova - fimRev) / (7 * DIA))} semanas de aprofundamento antes da prova` : 'nesse ritmo a revisão geral NÃO termina antes da prova') : ''}.`);
+  L.push('QUANDO CADA MATÉRIA FECHA O CONTEÚDO NOVO (último conteúdo da matéria, depois só revisão):');
+  for (const s of PROVA) { const f = fechaMateria(s); if (f) L.push(`- ${S[s].n}: fecha no ${f.w.titulo} (semana ${f.w.rot}) ${f.feita ? 'JÁ FECHOU em ' : 'previsto para '}${dt(f.data)}. Temas: ${CONT[s].length}, nivelados (nível 2 ou mais): ${CONT[s].filter(t => nivelTema(s, t) >= 2).length}.`); }
+  const pend = at.itens.filter(t => !E.feito[t.id]);
+  L.push(`PENDENTE NA SEMANA ATUAL (${pend.length} de ${at.itens.length} tarefas): ` + ORDEM.map(s => { const l = pend.filter(t => t.s === s); return l.length ? `${S[s].n}: ${l.slice(0, 3).map(t => t.txt).join(' / ')}${l.length > 3 ? ` (+${l.length - 3})` : ''}` : ''; }).filter(Boolean).join(' | '));
+  const er = E.erros.filter(x => !x.ok); if (er.length) L.push(`CADERNO DE ERROS: ${er.length} abertos. Mais erros em: ${topTemasErro(5).replace(/&amp;/g,'&')}.`);
+  const sims = [...E.sims].sort((a, b) => b.ts - a.ts).slice(0, 4); if (sims.length) L.push('ÚLTIMOS SIMULADOS: ' + sims.map(x => `${x.nome} (${dt(x.ts)}): ${pontos(x)}/${maxDe(x)} pontos`).join('; ') + '.');
+  const sem7 = E.sess.filter(x => x.ts >= Date.now() - 7 * DIA).reduce((s, x) => s + x.min, 0); L.push(`ESTUDO: ${hm(sem7)} nos últimos 7 dias, meta diária de ${E.metaH}h.`);
+  const f = anosFeitos(); L.push(`BANCO DE PROVAS: provas anteriores da EsPCEx de ${ANOS[ANOS.length - 1]} a ${ANOS[0]} no Drive do Rugno (abas Simulados e PDFs, botão por ano). Já feitas: ${f.size ? [...f].sort().join(', ') : 'nenhuma lançada'}. Próxima sugerida: ${proximoAno() || 'todas feitas'}. Também há AFA, EEAr, EsSA, Escola Naval, EFOMM, EPCAr, IME e ITA.`);
+  L.push('A PROVA (como está no planner): VUNESP, 2 dias de 4h30. 1º dia: Português 20 questões peso 2, Física 12 peso 1,5, Química 12 peso 1, Redação dissertativa-argumentativa. 2º dia: Matemática 20 peso 2, Inglês 12 peso 1,5, Geografia 12 peso 1, História 12 peso 1. Depois: inspeção de saúde, exame físico (corrida 12 min, barra, flexão, abdominal) e avaliação psicológica.');
+  L.push('REGRAS DE NIVELAMENTO: primeiro contato sempre nível 2 (não existe N1). Exatas (Mat, Fís, Quí) sempre 4/5 e, da semana de conteúdo 6 em diante, o conteúdo de 5 semanas antes volta em nível 3. Português, Inglês, Geografia e História: nível único, 4/5 nos conteúdos 1 a 11, 7/8 do 12 ao 17 e 9/10 do 18 ao 24. Revisões duplas: N3 nos antigos e N2 nos recentes. N4 só depois de fechar o edital, sempre junto de N3 e N2. Nunca o mesmo conteúdo duas vezes na semana.');
+  L.push('GRADE DO EDITAL POR SEMANA DE CONTEÚDO (número do conteúdo: semana do plano):');
+  cont.forEach(w => L.push(`C${w.c + 1} (sem ${w.rot}): ` + PROVA.map(s => TEMA[s][w.c] ? `${S[s].n}: ${TEMA[s][w.c]}` : (s === 'mat' && MAT[w.c] ? `Matemática: revisão de ${MAT[w.c][0]}` : '')).filter(Boolean).join(' | ')));
+  return L.join('\n');
+}
+const SISTEMA = () => `Você é o Instrutor, o tira-dúvidas do planner de estudos do Nunes, que se prepara para a EsPCEx (Escola Preparatória de Cadetes do Exército) e estuda pelo Fênix e pelo curso Tropa do Arcanjo (História).
+Responda sempre em português do Brasil, direto e claro, como um professor de cursinho militar experiente. Respostas curtas (até 8 linhas) a não ser que ele peça explicação completa ou resolução passo a passo.
+Você tira dúvidas de: matéria (Matemática, Física, Química, Português, Inglês, Geografia, História, Redação), edital e formato da prova, e do planejamento dele (quando fecha cada matéria, o edital, quanto falta, o que fazer agora).
+Para perguntas sobre o planejamento, use SOMENTE os dados abaixo, que são calculados ao vivo pelo planner; cite datas e números exatos. Não invente datas oficiais de edital, inscrição ou nota de corte: se não estiver nos dados, diga que precisa confirmar no edital oficial do Exército.
+Em questões de matéria, explique o raciocínio, mostre a conta e dê uma dica de prova. Se ele mandar uma questão, resolva passo a passo e diga o assunto do edital a que ela pertence e em que semana do plano ele cai.
+Não use emoji. Pode usar **negrito** e listas com "- ". NUNCA use LaTeX, cifrão ou barra invertida: escreva as contas em texto simples, como x² - 1 = 8, log₂(x) = 3, √9 = 3, 3/4.
+Quando citar em que semana um assunto cai, use SOMENTE a grade abaixo ou a linha [planner] que vem junto da pergunta. Nunca calcule semana de cabeça.
+DADOS DO PLANNER:
+${contexto()}`;
+
+function semTex(t){
+  const sub = {'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','n':'ₙ','x':'ₓ','a':'ₐ','b':'b'}, sup = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','-':'⁻','+':'⁺'};
+  let s = t.replace(/\$\$([\s\S]+?)\$\$/g, '\n$1\n').replace(/\\\[([\s\S]+?)\\\]/g, '\n$1\n').replace(/\\\(([\s\S]+?)\\\)/g, '$1').replace(/\$([^$\n]+?)\$/g, '$1');
+  for (let i = 0; i < 3; i++) s = s.replace(/\\[dt]?frac\{([^{}]*)\}\{([^{}]*)\}/g, '($1)/($2)').replace(/\\sqrt\{([^{}]*)\}/g, '√($1)');
+  s = s.replace(/\\(log|ln|sin|cos|tan|sen|tg)_\{?([0-9a-z])\}?/g, (m, f, b) => f + (sub[b] || '_' + b)).replace(/_\{?([0-9n])\}?/g, (m, b) => sub[b])
+    .replace(/\^\{([0-9n+-]{1,3})\}/g, (m, e) => [...e].map(c => sup[c] || c).join('')).replace(/\^([0-9n])/g, (m, e) => sup[e])
+    .replace(/\\(cdot|times)/g, '·').replace(/\\pm/g, '±').replace(/\\(le|leq)\b/g, '≤').replace(/\\(ge|geq)\b/g, '≥').replace(/\\neq?\b/g, '≠').replace(/\\(Rightarrow|implies)/g, '⇒').replace(/\\to\b|\\rightarrow/g, '→')
+    .replace(/\\(alpha|beta|theta|pi|Delta|lambda|mu|omega)/g, (m, g) => ({alpha:'α',beta:'β',theta:'θ',pi:'π',Delta:'Δ',lambda:'λ',mu:'μ',omega:'ω'})[g]).replace(/\\infty/g, '∞').replace(/\\(sin|sen)\b/g, 'sen').replace(/\\(cos|tan|log|ln)\b/g, '$1')
+    .replace(/\\(big|Big|left|right|bigg)\s*/g, '').replace(/\\text\{([^{}]*)\}/g, '$1').replace(/\\[,;! ]/g, ' ').replace(/\\quad/g, '  ').replace(/[{}]/g, '').replace(/\\/g, '');
+  return s;
+}
+/* acha na grade o tema da pergunta e manda a semana certa junto */
+function iaTemas(q){
+  const raiz = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const pal = new Set(raiz(q).split(/[^a-z]+/).filter(p => p.length >= 5).map(p => p.slice(0, 6)));
+  if (!pal.size) return '';
+  const ach = [];
+  SEMANAS.filter(w => w.tipo === 'conteudo').forEach(w => PROVA.forEach(s => { const t = TEMA[s][w.c]; if (!t || s === 'his') return; const hit = raiz(t).split(/[^a-z]+/).filter(p => p.length >= 5 && pal.has(p.slice(0, 6))).length; if (hit) ach.push([hit, `${S[s].n}: "${t}" é o Conteúdo ${w.c + 1}, semana ${w.rot} do plano${fechada(w.n) ? ' (já estudado)' : ''}`]); }));
+  return ach.sort((a, b) => b[0] - a[0]).slice(0, 3).map(x => x[1]).join('; ');
+}
+function iaMd(t){
+  let h = esc(semTex(t).replace(/^\s*[-*_]{3,}\s*$/gm, '').replace(/^\s*>\s?/gm, '')).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/^#{1,4}\s*(.+)$/gm, '<b>$1</b>');
+  h = h.split(/\n{2,}/).map(p => /^\s*[-*]\s/m.test(p) ? p.split('\n').map(l => /^\s*[-*]\s/.test(l) ? `<li>${l.replace(/^\s*([-*])\s/, '')}</li>` : `<p>${l}</p>`).join('').replace(/(<li>.*?<\/li>)+/gs, m => `<ul>${m}</ul>`) : `<p>${p.replace(/\n/g, '<br>')}</p>`).join('');
+  return h;
+}
+/* respostas sem internet: só o planejamento */
+function iaLocal(q){
+  const n = q.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const mapa = {mat:/matemat/, por:/portugu/, fis:/fisica/, qui:/quimica/, ing:/ingles/, geo:/geograf/, his:/histori/};
+  const s = Object.keys(mapa).find(k => mapa[k].test(n));
+  if (s) { const f = fechaMateria(s); if (f) return `${S[s].n} fecha o conteúdo novo no **${f.w.titulo}** (semana ${f.w.rot}), ${f.feita ? 'já fechado em' : 'previsto para'} **${dt(f.data)}** no ritmo atual. Depois disso a matéria segue só em revisão e nivelamento.`; }
+  if (/edital|fech/.test(n)) return `Pelo ritmo atual, o edital fecha em **${dt(fechada(ULT_CONT.n) ? E.sem[ULT_CONT.n].fim : quando(ULT_CONT.fimS))}** (fim da semana ${ULT_CONT.fimS}) e a revisão geral termina em **${dt(quando(ULT_CONT.fimS + 4))}**.`;
+  if (/prova|dias|falta/.test(n) && E.prova) return `Faltam **${Math.ceil((new Date(E.prova + 'T08:00') - Date.now()) / DIA)} dias** para a prova (data estimada: ${dt(new Date(E.prova + 'T08:00'))}).`;
+  if (/semana|hoje|fazer|pendent/.test(n)) { const at = SEMANAS[atualN() - 1], p = at.itens.filter(t => !E.feito[t.id]); return `Semana ${at.rot} (${at.titulo}): faltam **${p.length} de ${at.itens.length}** tarefas.` + (p.length ? '\n\n' + p.slice(0, 6).map(t => `- ${S[t.s].n}: ${t.txt}`).join('\n') : ''); }
+  return null;
+}
+function iaPlano(q){
+  const n = q.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  if (/qual prova|que prova|proxima prova|prova anterior/.test(n) && !/como|explic/.test(n)) { const p = proximoAno(), f = anosFeitos(); return p ? `A próxima prova anterior sugerida é a **EsPCEx ${p}**. Abra em Simulados > Banco de provas (o ano em destaque), faça no Modo prova com tempo e lance com o nome "EsPCEx ${p}".${f.size ? `\n\nJá lançadas: ${[...f].sort().join(', ')}.` : ''}\n\nNa fase de conteúdo, use as provas por matéria: depois de fechar um tema, faça as questões daquele tema nas provas de 2019 a 2026. As provas completas entram com força nas revisões e no aprofundamento.` : 'Você já lançou todas as provas da EsPCEx do banco. Use as da AFA e da EEAr para treinar mais.'; }
+  if (!/quando|que dia|data|previs|quanto tempo|quantas semanas|quantos dias|falta|termin|fech|acab/.test(n) && !/o que (tenho|falta)|minha semana|semana atual/.test(n)) return null;
+  if (/explic|o que e |resolv|como (se )?(faz|calcul)/.test(n)) return null;
+  return iaLocal(q);
+}
+async function iaPerguntar(q){
+  q = q.trim(); if (!q || iaOcup) return;
+  E.chat.push({r:'u', t:q, ts:Date.now()}); iaRasc = ''; iaOcup = true; salvar(); iaPinta();
+  const hist = E.chat.slice(-9, -1).map(m => ({role: m.r === 'u' ? 'user' : 'assistant', content: m.t}));
+  let resp = iaPlano(q);
+  const espera = async s => { for (let k = Math.ceil(s); k > 0; k--) { const p = document.querySelector('.msg.pensa'); if (p) p.dataset.fila = `IA gratuita: sua vez em ${k} s`; await new Promise(ok => setTimeout(ok, 1000)); } const p = document.querySelector('.msg.pensa'); if (p) p.dataset.fila = 'Pensando...'; };
+  if (!resp) { const ult = +localStorage.getItem('ia-ult') || 0, falta = 46 - (Date.now() - ult) / 1000; if (falta > 0) await espera(falta); }
+  for (let tent = 0; tent < 3 && !resp; tent++) {
+    try {
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 60000);
+      const r = await fetch('https://text.pollinations.ai/openai', {method:'POST', headers:{'Content-Type':'application/json'}, signal: ctl.signal,
+        body: JSON.stringify({model:'openai', referrer:'operacao-espcex', private:true, messages:[{role:'system', content:SISTEMA()}, ...hist, {role:'user', content: q + (iaTemas(q) ? `\n\n[planner: ${iaTemas(q)}]` : '')}]})});
+      clearTimeout(to);
+      if (r.status === 429 || r.status === 402) { await espera((+r.headers.get('Retry-After') || 30) + 1); continue; }
+      if (!r.ok) throw new Error(r.status);
+      const j = await r.json(); resp = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+      if (resp) localStorage.setItem('ia-ult', Date.now());
+      if (resp) resp = resp.replace(/\n*-{3,}\s*\n[\s\S]*?(Pollinations|Support our mission)[\s\S]*$/i, '').trim();
+    } catch (e) { if (tent === 2 || !navigator.onLine) break; await new Promise(ok => setTimeout(ok, 3000)); }
+  }
+  if (!resp) { const l = iaLocal(q); resp = l ? l + '\n\n(Resposta do próprio planner: a IA está sem conexão agora. Para dúvidas de matéria, tente de novo em instantes.)' : 'Não consegui falar com a IA agora (sem internet ou serviço ocupado). Tente de novo em alguns segundos. Perguntas sobre o planejamento, como "quando fecho Matemática?", funcionam mesmo sem internet.'; }
+  E.chat.push({r:'a', t:resp, ts:Date.now()}); if (E.chat.length > 60) E.chat = E.chat.slice(-60);
+  iaOcup = false; salvar(); iaPinta();
+  if (E.iaVoz) iaFalar(resp);
+}
+function iaFalar(t){
+  try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace(/\*\*|#+|^- /gm, '').slice(0, 1500)); u.lang = 'pt-BR'; const v = speechSynthesis.getVoices().find(v => /pt[-_]BR/i.test(v.lang)); if (v) u.voice = v; u.rate = 1.05; speechSynthesis.speak(u); } catch {}
+}
+function iaMic(){
+  if (iaOuvindo && iaRec) { iaRec.stop(); return; }
+  if (!SR) { modal('Falar com a IA', '<p>Este navegador não liberou o reconhecimento de voz. Toque na caixa de texto e use o <b>microfone do teclado</b> (no iPhone, o ícone de microfone ao lado da barra de espaço). Depois é só tocar em Enviar.</p>'); return; }
+  try { speechSynthesis.cancel(); } catch {}
+  const rec = new SR(); iaRec = rec; rec.lang = 'pt-BR'; rec.interimResults = true; rec.continuous = false;
+  let final = '', base = iaRasc ? iaRasc + ' ' : '';
+  rec.onresult = e => { let parc = ''; for (let i = e.resultIndex; i < e.results.length; i++) { if (e.results[i].isFinal) final += e.results[i][0].transcript; else parc += e.results[i][0].transcript; } iaRasc = base + final + parc; const c = $('iaTxt'); if (c) c.value = iaRasc; };
+  rec.onerror = e => { iaOuvindo = false; iaPinta(); if (/not-allowed|service-not-allowed/.test(e.error)) modal('Microfone bloqueado', '<p>O navegador não deixou usar o microfone. Libere o microfone para este site nos ajustes do navegador, ou use o <b>microfone do teclado</b> na caixa de texto.</p>'); else if (e.error !== 'no-speech' && e.error !== 'aborted') toast('Não entendi o áudio. Tente de novo.'); };
+  rec.onend = () => { iaOuvindo = false; iaRec = null; const t = (base + final).trim(); if (final.trim()) iaPerguntar(t); else iaPinta(); };
+  try { rec.start(); iaOuvindo = true; iaPinta(); } catch { iaOuvindo = false; }
+}
+const SUGEST = ['Quando eu fecho Matemática?', 'Quando fecha o edital?', 'O que falta nesta semana?', 'Qual prova anterior eu faço agora?', 'Como cai logaritmo na EsPCEx?', 'Me explica a lei de Coulomb'];
+function iaPinta(){
+  const box = $('iaLog'); if (!box) return;
+  box.innerHTML = (E.chat.length ? E.chat.map(m => `<div class="msg ${m.r}">${m.r === 'a' ? iaMd(m.t) : esc(m.t)}${m.r === 'a' ? `<button class="mini" data-iaouvir="${m.ts}">Ouvir</button>` : ''}</div>`).join('') : `<div class="msg a"><p>Sou o Instrutor do teu planner. Pergunte sobre qualquer matéria, sobre o edital e a prova, ou sobre o teu planejamento: quando fecha cada matéria, quando fecha o edital, o que falta na semana.</p><p>Pode digitar ou tocar no microfone e falar.</p></div>`)
+    + (iaOcup ? '<div class="msg a pensa" data-fila="Pensando..."><i></i><i></i><i></i></div>' : '');
+  box.scrollTop = box.scrollHeight;
+  const m = $('iaMic'); if (m) { m.classList.toggle('on', iaOuvindo); m.setAttribute('aria-pressed', iaOuvindo); m.querySelector('span').textContent = iaOuvindo ? 'Ouvindo...' : 'Falar'; }
+  const b = $('iaEnv'); if (b) b.disabled = iaOcup;
+}
+function iaV(){
+  $('main').innerHTML = `
+    <div class="titulo"><div><h2>Tira-dúvidas com IA</h2><p>Matéria, edital, prova e o teu planejamento. A IA lê o planner na hora: semana atual, ritmo, o que falta e as previsões.</p></div>
+      <label class="chip" style="display:flex;gap:6px;align-items:center;cursor:pointer;align-self:flex-start"><input type="checkbox" id="iaVoz" ${E.iaVoz ? 'checked' : ''}> Ler respostas em voz alta</label></div>
+    <p class="lbl2" style="margin:-8px 0 14px">Perguntas sobre o planejamento saem na hora. Dúvidas de matéria vão para a IA gratuita, que responde uma pergunta a cada 45 segundos: se mandar antes, ela entra na fila sozinha.</p>
+    <div class="ia">
+      <div class="iaLog" id="iaLog" aria-live="polite"></div>
+      <div class="iaSug">${SUGEST.map(s => `<button class="chip" data-iasug="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+      <form class="iaBar" data-form="ia">
+        <button type="button" class="btn iaMic" id="iaMic" aria-pressed="false" title="Falar a pergunta"><svg viewBox="0 0 24 24" width="20" height="20"><rect x="9" y="3" width="6" height="12" rx="3" fill="currentColor"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span>Falar</span></button>
+        <textarea id="iaTxt" rows="2" placeholder="Digite a dúvida ou mande uma questão...">${esc(iaRasc)}</textarea>
+        <button class="btn pri" id="iaEnv">Enviar</button>
+      </form>
+      <div class="acoes" style="justify-content:space-between"><span class="lbl2">A IA pode errar em conta: confira com a resolução do Fênix. Datas do edital oficial, sempre no site do Exército.</span><button class="mini" data-ialimpa="1">Limpar conversa</button></div>
+    </div>`;
+  iaPinta();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (b.id === 'iaMic') { e.preventDefault(); iaMic(); }
+  else if (d.iasug) iaPerguntar(d.iasug);
+  else if (d.iaouvir) { const m = E.chat.find(x => String(x.ts) === d.iaouvir); if (m) iaFalar(m.t); }
+  else if (d.ialimpa) { if (confirm('Apagar a conversa com a IA?')) { E.chat = []; salvar(); iaPinta(); } }
+});
+document.addEventListener('submit', e => { if (e.target.dataset.form === 'ia') { e.preventDefault(); e.stopImmediatePropagation(); iaPerguntar($('iaTxt').value); } }, true);
+document.addEventListener('input', e => { if (e.target.id === 'iaTxt') iaRasc = e.target.value; });
+document.addEventListener('keydown', e => { if (e.target.id === 'iaTxt' && e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); iaPerguntar(e.target.value); } });
+document.addEventListener('change', e => { if (e.target.id === 'iaVoz') { E.iaVoz = e.target.checked; salvar(); if (!E.iaVoz) try { speechSynthesis.cancel(); } catch {} } });
 
 paisagem(); curvas(); render();
 abrirDB().then(db => { DB = db; return lerPDFs(); }).then(l => { PDFS = l; render(); });
