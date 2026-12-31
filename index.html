@@ -1351,6 +1351,7 @@ function provaLink(t){
 
 /* =============================== IA tira-dúvidas =============================== */
 let iaRasc = '', iaOcup = false, iaOuvindo = false, iaRec = null;
+try { if (Array.isArray(E.chat) && !E.chatV11) { const out = []; for (const m of E.chat) { const p = out[out.length - 1]; if (m.r === 'a' && /Não consegui falar com a IA|Resposta do próprio planner/.test(m.t)) m.erro = /Não consegui/.test(m.t) || undefined, m.loc = /próprio planner/.test(m.t) || undefined; if (p && p.r === m.r && p.t === m.t) continue; out.push(m); } E.chat = out.slice(-30); E.chatV11 = true; } } catch {}
 if (!Array.isArray(E.chat)) E.chat = [];
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 
@@ -1361,11 +1362,12 @@ function fechaMateria(s){
   if (!w) return null;
   return {w, data: fechada(w.n) ? E.sem[w.n].fim : quando(w.fimS), feita: fechada(w.n)};
 }
-function contexto(){
+function contexto(cheio){
   const at = SEMANAS[atualN() - 1], r = ritmo(), cont = SEMANAS.filter(w => w.tipo === 'conteudo');
   const fechaEd = fechada(ULT_CONT.n) ? E.sem[ULT_CONT.n].fim : quando(ULT_CONT.fimS), fimRev = quando(ULT_CONT.fimS + 4);
   const prova = E.prova ? new Date(E.prova + 'T08:00').getTime() : 0;
   const L = [];
+  if (!cheio) { L.push(`HOJE: ${new Date().toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long', year:'numeric'})}.`); L.push('(Pergunta de matéria: não cite o planejamento, datas do plano nem quando a matéria fecha.)'); return L.join('\n'); }
   L.push(`HOJE: ${new Date().toLocaleDateString('pt-BR', {weekday:'long', day:'2-digit', month:'long', year:'numeric'})}.`);
   L.push(`PROVA: ${prova ? dt(prova) + ` (faltam ${Math.ceil((prova - Date.now()) / DIA)} dias; data estimada, ele pode ajustar em Ajustes)` : 'sem data'}.`);
   L.push(`PLANO: ${SEMANAS.length} blocos = ${TOTAL_SLOTS} semanas. 24 semanas de conteúdo com 3 revisões duplas no meio (após o conteúdo 6, 12 e 18), depois 2 revisões gerais duplas (edital fechado) e 6 semanas de aprofundamento (as 3 últimas só se der tempo).`);
@@ -1386,15 +1388,17 @@ function contexto(){
   cont.forEach(w => L.push(`C${w.c + 1} (sem ${w.rot}): ` + PROVA.map(s => TEMA[s][w.c] ? `${S[s].n}: ${TEMA[s][w.c]}` : (s === 'mat' && MAT[w.c] ? `Matemática: revisão de ${MAT[w.c][0]}` : '')).filter(Boolean).join(' | ')));
   return L.join('\n');
 }
-const SISTEMA = () => `Você é o Instrutor, o tira-dúvidas do planner de estudos do Nunes, que se prepara para a EsPCEx (Escola Preparatória de Cadetes do Exército) e estuda pelo Fênix e pelo curso Tropa do Arcanjo (História).
+const SISTEMA = (cheio) => `Você é o Instrutor, o tira-dúvidas do planner de estudos do Nunes, que se prepara para a EsPCEx (Escola Preparatória de Cadetes do Exército) e estuda pelo Fênix e pelo curso Tropa do Arcanjo (História).
 Responda sempre em português do Brasil, direto e claro, como um professor de cursinho militar experiente. Respostas curtas (até 8 linhas) a não ser que ele peça explicação completa ou resolução passo a passo.
 Você tira dúvidas de: matéria (Matemática, Física, Química, Português, Inglês, Geografia, História, Redação), edital e formato da prova, e do planejamento dele (quando fecha cada matéria, o edital, quanto falta, o que fazer agora).
 Para perguntas sobre o planejamento, use SOMENTE os dados abaixo, que são calculados ao vivo pelo planner; cite datas e números exatos. Não invente datas oficiais de edital, inscrição ou nota de corte: se não estiver nos dados, diga que precisa confirmar no edital oficial do Exército.
 Em questões de matéria, explique o raciocínio, mostre a conta e dê uma dica de prova. Se ele mandar uma questão, resolva passo a passo e diga o assunto do edital a que ela pertence e em que semana do plano ele cai.
 Não use emoji. Pode usar **negrito** e listas com "- ". NUNCA use LaTeX, cifrão ou barra invertida: escreva as contas em texto simples, como x² - 1 = 8, log₂(x) = 3, √9 = 3, 3/4.
 Quando citar em que semana um assunto cai, use SOMENTE a grade abaixo ou a linha [planner] que vem junto da pergunta. Nunca calcule semana de cabeça.
+Só fale do planejamento (semanas, datas, quando fecha matéria) se a última pergunta for sobre isso. Em dúvida de matéria, NÃO termine a resposta falando do planner.
+Responda SÓ à última pergunta. Não repita respostas anteriores nem recomece explicações já dadas; se a pergunta for nova, responda do zero sobre ela. Se não entender, peça para ele reformular em uma frase.
 DADOS DO PLANNER:
-${contexto()}`;
+${contexto(cheio)}`;
 
 function semTex(t){
   const sub = {'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','n':'ₙ','x':'ₓ','a':'ₐ','b':'b'}, sup = {'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','n':'ⁿ','-':'⁻','+':'⁺'};
@@ -1404,7 +1408,7 @@ function semTex(t){
     .replace(/\^\{([0-9n+-]{1,3})\}/g, (m, e) => [...e].map(c => sup[c] || c).join('')).replace(/\^([0-9n])/g, (m, e) => sup[e])
     .replace(/\\(cdot|times)/g, '·').replace(/\\pm/g, '±').replace(/\\(le|leq)\b/g, '≤').replace(/\\(ge|geq)\b/g, '≥').replace(/\\neq?\b/g, '≠').replace(/\\(Rightarrow|implies)/g, '⇒').replace(/\\to\b|\\rightarrow/g, '→')
     .replace(/\\(alpha|beta|theta|pi|Delta|lambda|mu|omega)/g, (m, g) => ({alpha:'α',beta:'β',theta:'θ',pi:'π',Delta:'Δ',lambda:'λ',mu:'μ',omega:'ω'})[g]).replace(/\\infty/g, '∞').replace(/\\(sin|sen)\b/g, 'sen').replace(/\\(cos|tan|log|ln)\b/g, '$1')
-    .replace(/\\(big|Big|left|right|bigg)\s*/g, '').replace(/\\text\{([^{}]*)\}/g, '$1').replace(/\\[,;! ]/g, ' ').replace(/\\quad/g, '  ').replace(/[{}]/g, '').replace(/\\/g, '');
+    .replace(/\\?emptyset|\\?varnothing/g, '∅').replace(/\\?approx\b/g, '≈').replace(/\\(big|Big|left|right|bigg)\s*/g, '').replace(/\\text\{([^{}]*)\}/g, '$1').replace(/\\[,;! ]/g, ' ').replace(/\\quad/g, '  ').replace(/[{}]/g, '').replace(/\\/g, '');
   return s;
 }
 /* acha na grade o tema da pergunta e manda a semana certa junto */
@@ -1435,32 +1439,54 @@ function iaLocal(q){
 function iaPlano(q){
   const n = q.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   if (/qual prova|que prova|proxima prova|prova anterior/.test(n) && !/como|explic/.test(n)) { const p = proximoAno(), f = anosFeitos(); return p ? `A próxima prova anterior sugerida é a **EsPCEx ${p}**. Abra em Simulados > Banco de provas (o ano em destaque), faça no Modo prova com tempo e lance com o nome "EsPCEx ${p}".${f.size ? `\n\nJá lançadas: ${[...f].sort().join(', ')}.` : ''}\n\nNa fase de conteúdo, use as provas por matéria: depois de fechar um tema, faça as questões daquele tema nas provas de 2019 a 2026. As provas completas entram com força nas revisões e no aprofundamento.` : 'Você já lançou todas as provas da EsPCEx do banco. Use as da AFA e da EEAr para treinar mais.'; }
-  if (!/quando|que dia|data|previs|quanto tempo|quantas semanas|quantos dias|falta|termin|fech|acab/.test(n) && !/o que (tenho|falta)|minha semana|semana atual/.test(n)) return null;
-  if (/explic|o que e |resolv|como (se )?(faz|calcul)/.test(n)) return null;
-  return iaLocal(q);
+  if (/explic|o que e |o que sao|resolv|como (se )?(faz|calcul|usa|resolve)|formula|questao|exercicio|por que|porque|diferenca|exemplo/.test(n)) return null;
+  const materia = /matemat|portugu|fisica|quimica|ingles|geograf|histori|edital|conteudo/.test(n);
+  const fecha = /(quando|que dia|em que data|previs\w*|quanto tempo).{0,25}(fech|termin|acab|conclu)|(fecho|fecha|termino|acabo|concluo)\b/.test(n);
+  const semana = /o que (eu )?(tenho|falta|preciso)\b.{0,25}semana|minha semana|semana atual|tarefas? (da|dessa|desta) semana|falta (fazer )?(nessa|nesta|essa|esta) semana/.test(n);
+  const dias = /(quantos dias|quanto falta|faltam quantos).{0,20}(prova|espcex)/.test(n);
+  if ((fecha && materia) || semana || dias) return iaLocal(q);
+  return null;
 }
 async function iaPerguntar(q){
   q = q.trim(); if (!q || iaOcup) return;
   E.chat.push({r:'u', t:q, ts:Date.now()}); iaRasc = ''; iaOcup = true; salvar(); iaPinta();
-  const hist = E.chat.slice(-9, -1).map(m => ({role: m.r === 'u' ? 'user' : 'assistant', content: m.t}));
-  let resp = iaPlano(q);
-  const espera = async s => { for (let k = Math.ceil(s); k > 0; k--) { const p = document.querySelector('.msg.pensa'); if (p) p.dataset.fila = `IA gratuita: sua vez em ${k} s`; await new Promise(ok => setTimeout(ok, 1000)); } const p = document.querySelector('.msg.pensa'); if (p) p.dataset.fila = 'Pensando...'; };
-  if (!resp) { const ult = +localStorage.getItem('ia-ult') || 0, falta = 46 - (Date.now() - ult) / 1000; if (falta > 0) await espera(falta); }
-  for (let tent = 0; tent < 3 && !resp; tent++) {
-    try {
-      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 60000);
-      const r = await fetch('https://text.pollinations.ai/openai', {method:'POST', headers:{'Content-Type':'application/json'}, signal: ctl.signal,
-        body: JSON.stringify({model:'openai', referrer:'operacao-espcex', private:true, messages:[{role:'system', content:SISTEMA()}, ...hist, {role:'user', content: q + (iaTemas(q) ? `\n\n[planner: ${iaTemas(q)}]` : '')}]})});
-      clearTimeout(to);
-      if (r.status === 429 || r.status === 402) { await espera((+r.headers.get('Retry-After') || 30) + 1); continue; }
-      if (!r.ok) throw new Error(r.status);
-      const j = await r.json(); resp = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
-      if (resp) localStorage.setItem('ia-ult', Date.now());
-      if (resp) resp = resp.replace(/\n*-{3,}\s*\n[\s\S]*?(Pollinations|Support our mission)[\s\S]*$/i, '').trim();
-    } catch (e) { if (tent === 2 || !navigator.onLine) break; await new Promise(ok => setTimeout(ok, 3000)); }
-  }
-  if (!resp) { const l = iaLocal(q); resp = l ? l + '\n\n(Resposta do próprio planner: a IA está sem conexão agora. Para dúvidas de matéria, tente de novo em instantes.)' : 'Não consegui falar com a IA agora (sem internet ou serviço ocupado). Tente de novo em alguns segundos. Perguntas sobre o planejamento, como "quando fecho Matemática?", funcionam mesmo sem internet.'; }
-  E.chat.push({r:'a', t:resp, ts:Date.now()}); if (E.chat.length > 60) E.chat = E.chat.slice(-60);
+  let resp = null, local = false;
+  try {
+    resp = iaPlano(q); local = !!resp;
+    const n = q.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const cheio = /planej|planner|cronograma|semana|edital|fech|ritmo|simulad|prova anterior|nivel|revisao|quanto falta|quantos dias|cai quando|em que semana/.test(n);
+    // histórico curto e só de respostas da IA (sem as respostas prontas do planner nem avisos de erro)
+    const base = E.chat.slice(0, -1), hist0 = base.filter((m, i) => !m.loc && !m.erro && !(m.r === 'u' && base[i + 1] && (base[i + 1].loc || base[i + 1].erro)) && !(m.r === 'u' && !base[i + 1]));
+    const hist = hist0.slice(-4).map(m => ({role: m.r === 'u' ? 'user' : 'assistant', content: m.t.slice(0, 1200)}));
+    const ultA = [...E.chat].reverse().find(m => m.r === 'a' && !m.loc && !m.erro);
+    const parecido = (a, b) => { if (!a || !b) return false; const x = a.replace(/\s+/g, ' ').slice(0, 160).toLowerCase(), y = b.replace(/\s+/g, ' ').slice(0, 160).toLowerCase(); return x === y || (x.length > 60 && y.startsWith(x.slice(0, 80))); };
+    const espera = async s => { for (let k = Math.ceil(s); k > 0; k--) { const p = document.querySelector('.msg.pensa'); if (p) p.dataset.fila = `IA gratuita: sua vez em ${k} s`; await new Promise(ok => setTimeout(ok, 1000)); } const p = document.querySelector('.msg.pensa'); if (p) p.dataset.fila = 'Pensando...'; };
+    if (!resp) { const ult = +localStorage.getItem('ia-ult') || 0, falta = 46 - (Date.now() - ult) / 1000; if (falta > 0) await espera(falta); }
+    let semHist = false;
+    for (let tent = 0; tent < 4 && !resp; tent++) {
+      try {
+        const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 70000);
+        const tema = cheio ? iaTemas(q) : '';
+        const msgs = [{role:'system', content:SISTEMA(cheio)}, ...(semHist ? [] : hist), {role:'user', content: q + (tema ? `\n\n[planner: ${tema}]` : '')}];
+        const r = await fetch('https://text.pollinations.ai/openai', {method:'POST', headers:{'Content-Type':'application/json'}, signal: ctl.signal,
+          body: JSON.stringify({model:'openai', referrer:'operacao-espcex', private:true, temperature:0.5, frequency_penalty:0.6, presence_penalty:0.3, max_tokens:900, messages: msgs})});
+        clearTimeout(to);
+        if (r.status === 429 || r.status === 402) { await espera((+r.headers.get('Retry-After') || 30) + 1); continue; }
+        if (!r.ok) throw new Error(r.status);
+        const j = await r.json(); let t = j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content;
+        localStorage.setItem('ia-ult', Date.now());
+        if (t) t = t.replace(/\n*-{3,}\s*\n[\s\S]*?(Pollinations|Support our mission)[\s\S]*$/i, '').trim();
+        // corta laço de repetição dentro da própria resposta (mesmo parágrafo várias vezes)
+        if (t) { const vistos = new Set(); t = t.split(/\n{2,}/).filter(p => { const k = p.trim().toLowerCase(); if (k.length > 30 && vistos.has(k)) return false; vistos.add(k); return true; }).join('\n\n'); }
+        if (t && !semHist && parecido(t, ultA && ultA.t)) { semHist = true; await espera(46); continue; }
+        if (t && !cheio) t = t.replace(/\n+[^\n]*(no (seu|teu) planner|no planejamento)[^\n]*(fecha|semana)[\s\S]*$/i, '').trim();
+        resp = t || null;
+      } catch (e) { if (tent >= 2 || !navigator.onLine) break; await new Promise(ok => setTimeout(ok, 3000)); }
+    }
+  } catch (e) { resp = null; }
+  let erro = false;
+  if (!resp) { const l = iaLocal(q); erro = !l; local = !!l; resp = l ? l + '\n\n(Resposta do próprio planner: a IA está sem conexão agora. Para dúvidas de matéria, tente de novo em instantes.)' : 'Não consegui falar com a IA agora (sem internet ou serviço ocupado). Tente de novo em alguns segundos. Perguntas sobre o planejamento, como "quando fecho Matemática?", funcionam mesmo sem internet.'; }
+  E.chat.push({r:'a', t:resp, ts:Date.now(), loc: local || undefined, erro: erro || undefined}); if (E.chat.length > 60) E.chat = E.chat.slice(-60);
   iaOcup = false; salvar(); iaPinta();
   if (E.iaVoz) iaFalar(resp);
 }
